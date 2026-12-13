@@ -359,7 +359,7 @@ def test_09_asymmetric_nonnegative_cosine_negative_control_and_n22_winding():
     from scipy.optimize import minimize, minimize_scalar
 
     rng = np.random.default_rng(20261213)
-    rc_approx = {4: 3.635, 5: 2.752, 6: 2.333}
+    rc_sym_sample = {4: 6.408, 5: 3.702, 6: 2.784}
     for N in (4, 5, 6):
         v = np.ones((N, 1)) / np.sqrt(N)
         Q, _ = np.linalg.qr(np.hstack([v, np.eye(N, N - 1)]))
@@ -368,7 +368,7 @@ def test_09_asymmetric_nonnegative_cosine_negative_control_and_n22_winding():
         def mu_max_fast(h):
             return float(np.linalg.eigvalsh(Qp.T @ np.diag(h) @ Qp)[-1])
 
-        for r in (2.0, rc_approx[N], 7.0):
+        for r in (2.0, rc_sym_sample[N], 7.0):
             res_sym = minimize_scalar(
                 lambda a: -(
                     ((N - 1.0) / N) * r * np.cos(a)
