@@ -354,3 +354,87 @@ def test_09_asymmetric_nonnegative_cosine_negative_control_and_n22_winding():
 
     # N=22 higher-winding metastable well inside Omega_+
     assert 22.0 * np.cos(3.0 * np.pi / 22.0) > 20.01
+
+    # 3. Archived unconstrained multi-start checks for N in {4, 5, 6} (Remark 4.2)
+    from scipy.optimize import minimize, minimize_scalar
+
+    rng = np.random.default_rng(20261213)
+    rc_approx = {4: 3.635, 5: 2.752, 6: 2.333}
+    for N in (4, 5, 6):
+        v = np.ones((N, 1)) / np.sqrt(N)
+        Q, _ = np.linalg.qr(np.hstack([v, np.eye(N, N - 1)]))
+        Qp = Q[:, 1:]
+
+        def mu_max_fast(h):
+            return float(np.linalg.eigvalsh(Qp.T @ np.diag(h) @ Qp)[-1])
+
+        for r in (2.0, rc_approx[N], 7.0):
+            res_sym = minimize_scalar(
+                lambda a: -(
+                    ((N - 1.0) / N) * r * np.cos(a)
+                    + (1.0 / N) * np.cos((np.pi - a) / (N - 1.0))
+                ),
+                bounds=(0.0, np.pi / (N - 1.0)),
+                method="bounded",
+                options={"xatol": 1e-13},
+            )
+            v_sym = float(-res_sym.fun)
+            v_flip = mu_max_fast([r] + [1.0] * (N - 2) + [-1.0])
+            target = max(v_flip, v_sym)
+
+            def neg_obj(x):
+                psi = np.empty(N)
+                psi[: N - 1] = x
+                psi[N - 1] = -np.pi - np.sum(x)
+                d = np.cos(psi)
+                d[0] *= r
+                return -mu_max_fast(d)
+
+            best = -np.inf
+            for _ in range(12):
+                x0 = rng.uniform(-np.pi, np.pi, size=N - 1)
+                res = minimize(neg_obj, x0, method="Powell", options={"xtol": 1e-11, "ftol": 1e-12})
+                if -res.fun > best:
+                    best = -res.fun
+            # Also start near flip and symmetric optima
+            x_flip = np.zeros(N - 1)
+            x_sym = np.full(N - 1, -np.pi / (N - 1))
+            x_sym[0] = 0.0
+            for x0 in (x_flip, x_sym):
+                res = minimize(neg_obj, x0, method="Powell", options={"xtol": 1e-11, "ftol": 1e-12})
+                if -res.fun > best:
+                    best = -res.fun
+            assert abs(best - target) < 1e-9, f"N={N}, r={r}: best={best} vs target={target}"
+
+    # 4. Direct Weyl-measure numerical quadrature check of Baik-Rains factorizations (Section 7)
+    beta = 0.7
+    M = 32
+    th = np.linspace(-np.pi, np.pi, M, endpoint=False)
+    dth = 2.0 * np.pi / M
+    w_u = np.exp(2.0 * beta * np.cos(th))
+
+    # Z_{U(2)}(2*beta*I) via 2D periodic trapezoidal rule (exponentially convergent for analytic periodic integrands)
+    e1 = np.exp(1j * th)
+    vdm2 = np.abs(e1[:, None] - e1[None, :]) ** 2
+    Z_U2 = float(np.sum(np.outer(w_u, w_u) * vdm2) * (dth / (2.0 * np.pi)) ** 2 / 2.0)
+
+    # Z_{SO(3)}(beta*I) and Z_{O^-(3)}(beta*I) via 1D periodic trapezoidal rule on [-pi, pi) (even integrand)
+    Z_SO3 = float(np.sum(np.exp(beta * (1.0 + 2.0 * np.cos(th))) * (1.0 - np.cos(th))) * dth / (2.0 * np.pi))
+    Z_Om3 = float(np.sum(np.exp(beta * (-1.0 + 2.0 * np.cos(th))) * (1.0 + np.cos(th))) * dth / (2.0 * np.pi))
+    assert abs(Z_U2 - Z_SO3 * Z_Om3) / Z_U2 < 1e-13
+
+    # Z_{U(3)}(2*beta*I) vs Z_{O^+(4)}(beta*I) * Z_{Sp(1)}(beta*I)
+    vdm3 = (
+        np.abs(e1[:, None, None] - e1[None, :, None]) ** 2
+        * np.abs(e1[:, None, None] - e1[None, None, :]) ** 2
+        * np.abs(e1[None, :, None] - e1[None, None, :]) ** 2
+    )
+    W3 = w_u[:, None, None] * w_u[None, :, None] * w_u[None, None, :]
+    Z_U3 = float(np.sum(W3 * vdm3) * (dth / (2.0 * np.pi)) ** 3 / 6.0)
+
+    c = np.cos(th)
+    Z_Op4 = float(
+        np.sum(np.outer(w_u, w_u) * (c[:, None] - c[None, :]) ** 2) * (dth / (2.0 * np.pi)) ** 2
+    )
+    Z_Sp1 = float(np.sum(w_u * (1.0 - np.cos(2.0 * th))) * dth / (2.0 * np.pi))
+    assert abs(Z_U3 - Z_Op4 * Z_Sp1) / Z_U3 < 1e-13
