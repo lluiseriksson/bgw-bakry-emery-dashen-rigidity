@@ -39,9 +39,9 @@ jobs:
         working-directory: lean
         run: |
           lake build BgwRigidity
-          lake env lean -DwarningAsError=true AuditAxioms.lean > axioms.txt
-          cat axioms.txt
-          ! grep -q "Classical.choice" axioms.txt
-          ! grep -q "sorryAx" axioms.txt
-          ! grep -q "Lean.ofReduceBool" axioms.txt
-          python3 -c "import re; txt=open('axioms.txt').read(); ax=re.findall(r'depends on axioms: \[(.*?)\]', txt); bad=[a for g in ax for a in [x.strip() for x in g.split(',')] if a not in {'propext','Quot.sound'}]; assert not bad, bad; print('AXIOM_WHITELIST_OK')"
+          lake env lean -DwarningAsError=true AuditAxioms.lean > /tmp/ci_axioms.txt
+          diff -u axioms.txt /tmp/ci_axioms.txt
+          ! grep -q "Classical.choice" /tmp/ci_axioms.txt
+          ! grep -q "sorryAx" /tmp/ci_axioms.txt
+          ! grep -q "Lean.ofReduceBool" /tmp/ci_axioms.txt
+          python3 -c "import re; lines=[l for l in open('/tmp/ci_axioms.txt') if l.strip()]; assert len(lines)==33, len(lines); free=sum('does not depend on any axioms' in l for l in lines); assert free==9, free; ax=re.findall(r'depends on axioms: \[(.*?)\]', ''.join(lines)); bad=[a for g in ax for a in [x.strip() for x in g.split(',')] if a not in {'propext','Quot.sound'}]; assert not bad, bad; print(f'AXIOM_WHITELIST_OK total={len(lines)} free={free}')"
