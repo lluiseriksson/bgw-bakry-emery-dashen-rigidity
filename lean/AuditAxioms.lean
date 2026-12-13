@@ -1,0 +1,35 @@
+import BgwRigidity
+
+#print axioms BgwRigidity.ricci_su2_eq_sp1
+#print axioms BgwRigidity.ricci_su4_eq_twice_so6
+#print axioms BgwRigidity.su3_secular_parametrization
+#print axioms BgwRigidity.su3_trace_sos_identity
+#print axioms BgwRigidity.su3_trace_nonneg
+#print axioms BgwRigidity.su3_secular_sos_identity
+#print axioms BgwRigidity.su3_secular_nonneg
+#print axioms BgwRigidity.su3_boundary_psi1_pi_nonneg
+#print axioms BgwRigidity.su3_boundary_psi2_pi_nonneg
+#print axioms BgwRigidity.cos_pi_4_lb
+#print axioms BgwRigidity.cos_pi_5_lb
+#print axioms BgwRigidity.cos_pi_6_lb
+#print axioms BgwRigidity.cp_breaking_witness_N4_r7
+#print axioms BgwRigidity.cp_breaking_witness_N5_r4
+#print axioms BgwRigidity.cp_breaking_witness_N6_r3
+#print axioms BgwRigidity.cp_breaking_witness_N7_r3
+#print axioms BgwRigidity.monotonicity_margin_N_ge_4
+#print axioms BgwRigidity.eigenvector_excess_identity
+#print axioms BgwRigidity.dashen_heron_barrier_identity
+#print axioms BgwRigidity.cubic_superadditivity_binary
+#print axioms BgwRigidity.cubic_superadditivity_binary_pos
+#print axioms BgwRigidity.all_N_cubic_superadditivity
+#print axioms BgwRigidity.goldstone_rayleigh_identity
+#print axioms BgwRigidity.central_var_N2
+#print axioms BgwRigidity.central_var_N3
+#print axioms BgwRigidity.central_var_N4
+#print axioms BgwRigidity.central_skew_N3
+#print axioms BgwRigidity.jack_partition_sum_deg2
+#print axioms BgwRigidity.jack_partition_sum_deg3
+#print axioms BgwRigidity.jack_neg_dim_duality_order2
+#print axioms BgwRigidity.jack_neg_dim_duality_order4
+#print axioms BgwRigidity.jack_neg_dim_duality_order6
+#print axioms BgwRigidity.hook_length_prod_ge_fact

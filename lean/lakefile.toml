@@ -1,0 +1,7 @@
+name = "bgw_rigidity"
+version = "0.1.0"
+defaultTargets = ["BgwRigidity"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "BgwRigidity"

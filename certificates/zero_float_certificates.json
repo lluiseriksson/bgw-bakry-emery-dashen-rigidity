@@ -1,0 +1,77 @@
+{
+  "ast_audit": {
+    "div_nodes": 0,
+    "float_calls": 0,
+    "float_consts": 0
+  },
+  "cert_1_ricci_constants": {
+    "SO(3)": "1/4",
+    "SO(4)": "1/2",
+    "SO(5)": "3/4",
+    "SO(6)": "1",
+    "SU(2)": "1",
+    "SU(3)": "3/2",
+    "SU(4)": "2",
+    "SU(5)": "5/2",
+    "Sp(1)": "1",
+    "Sp(2)": "3/2",
+    "Sp(3)": "2"
+  },
+  "cert_2_su3_cp_invariance_sos": {
+    "P_rem_min_coeff": 2,
+    "P_rem_terms": 70,
+    "S_rem_min_coeff": 1,
+    "S_rem_terms": 22,
+    "boundary_psi1_pi_min_coeff": 2,
+    "boundary_psi2_pi_min_coeff": 2
+  },
+  "cert_3_theorem2b_rational_witnesses": {
+    "N=4_r=7": {
+      "Q_at_v_lb": "1/16",
+      "v_lb": "43/8"
+    },
+    "N=5_r=4": {
+      "Q_at_v_lb": "225849/5000000",
+      "v_lb": "16707/5000"
+    },
+    "N=6_r=3": {
+      "Q_at_v_lb": "216481/6000000",
+      "v_lb": "15809/6000"
+    },
+    "N=7_r=3": {
+      "Q_at_v_lb": "200489/1750000",
+      "v_lb": "9433/3500"
+    }
+  },
+  "cert_4_dashen_heron_and_quartic": {
+    "cubic_superadditivity_checked_m": [
+      2,
+      3,
+      4
+    ],
+    "heron_identity_exact": true,
+    "quartic_N4_min_coeff": 3
+  },
+  "cert_5_so_goldstone_and_jack_duality": {
+    "barnes_hook_identities_verified": 32,
+    "central_moment_identities_N": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "goldstone_rayleigh_limits": {
+      "m=2": "1/2",
+      "m=3": "11/8",
+      "m=4": "5/2",
+      "m=5": "31/8",
+      "m=6": "11/2"
+    },
+    "jack_duality_orders_verified": [
+      1,
+      2,
+      3
+    ]
+  },
+  "sha256": "3f885575a894124ad59aab2128b9275cd4180d0ea89317f39f04d6eedbe526fa"
+}

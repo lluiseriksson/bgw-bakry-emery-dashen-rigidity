@@ -1,0 +1,1217 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,pdftitle={Bakry-Emery Curvature, CP-Breaking Dichotomy, and Spectral-Gap Phase Diagram of the Brezin-Gross-Witten Link Measure},pdfauthor={Lluis Eriksson}]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Og}{\mathrm{O}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\so}{\mathfrak{so}}
+\newcommand{\spalg}{\mathfrak{sp}}
+\newcommand{\ufrak}{\mathfrak{u}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\LSI}{\mathrm{LSI}}
+\newcommand{\CP}{\mathrm{CP}}
+\newcommand{\BGW}{\mathrm{BGW}}
+
+\title{\textbf{Bakry--\'Emery Curvature, CP-Breaking Dichotomy, and Spectral-Gap Phase Diagram of the Br\'ezin--Gross--Witten Link Measure}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop a self-contained geometric, variational, dynamical, and algebraic analysis of the Br\'ezin--Gross--Witten (BGW) external-field one-link Gibbs measure
+$d\mu_{G,A}(U) = Z_G(A)^{-1}\exp(\RePart\Tr(A^\dagger U))\,dU$
+on the four classical compact Lie groups $G \in \{\U(N),\allowbreak \SU(N),\allowbreak \SO(N),\allowbreak \Sp(n)\}$ with arbitrary external matrix $A$ (singular values $a_1 \ge \dots \ge a_N \ge 0$, chiral angle $\theta = \arg\det A \in (-\pi,\pi]$ on $\SU(N)$, and parity sign $\sigma = \sign\det A \in \{\pm 1\}$ on $\SO(N)$). This distribution is simultaneously the exact conditional link measure of $D$-dimensional Wilson lattice Yang--Mills theory given a staple matrix $A$ and the Leutwyler--Smilga $\varepsilon$-regime chiral QCD partition function. We establish five main results. First, under the bi-invariant Frobenius metric $\langle X,Y\rangle = \Tr(X^\dagger Y)$ (with classical Ricci constants $\rho_{\SU(N)}=N/2$, $\rho_{\SO(N)}=(N-2)/4$, $\rho_{\Sp(n)}=(n+1)/2$), we prove an exact pointwise off-diagonal elimination lemma and a non-Abelian reduction via Horn weak majorization and the reverse $\sigma_{\min}$ inequality: while $\Lambda_{\min}(G,A) = -a_1$ on $\U(N)$ and $\Sp(n)$ and $-\frac{1}{2}(a_1+a_2)$ on $\SO(N)$ ($N\ge 3$), the global Hessian floor on $\SU(N)$ reduces exactly to the Dashen chiral minimax dual problem $\Lambda_{\min}(\SU(N),A;\theta) = -\max_{\sum x_k=0,\,\|x\|=1} M_N(a\odot x^2;\, N\pi-\theta)$. Second, in the parity-frustrated sector $N\pi-\theta \equiv \pi \pmod{2\pi}$ (including $\theta=0$ for odd $N$, notably four-dimensional QCD's $\SU(3)$, and $\theta=\pi$ for even $N$), we uncover a sharp $N \le 3$ vs.\ $N \ge 4$ curvature dichotomy: for $N \le 3$, the global Hessian floor is attained at a CP-invariant matrix ($\Lambda_{\min} = \Lambda_{\min}^{\CP}$) for every $a_1\ge a_2\ge a_3\ge 0$, proved for $\SU(3)$ via an explicit P\'olya--Handelman-type 1-term trace and 6-term secular polynomial certificate, whereas for every $N \ge 4$ on the single-spike family $A_r = e^{i\theta_{\mathrm{frust}}/N}\diag(r,1,\dots,1)$ the exact CP-invariant floor over all $\tilde{U} \in \Og^-(N)$ is $-v_{\mathrm{flip}}(r)$ and for every $r > r_c^{\mathrm{sym}}(N)$ (where $r_c^{\mathrm{sym}}(N) = 1 + \frac{\pi^2}{2(N-1)} + \frac{\pi^4}{8(N-1)^2} + O(N^{-3})$) one has $\Lambda_{\min} < \Lambda_{\min}^{\CP}$ strictly. Third, we prove non-Abelian Abelianization of critical points, spectral-winding barrier separation ($W(U) \in 2\Z+1$), exact all-$N$ Morse indices and nullities, second-order ($\phi^4$) criticality of the Dashen $\theta=\pi$ transition for every $N\ge 3$ via strict cubic superadditivity (noting that at $N=2, a_1=a_2$ the potential vanishes identically on all of $\SU(2) \cong S^3$), the exact rational Heron barrier $\Delta E_{\CP}(\SU(3);a) = \frac{1}{2} a_1 a_2 a_3 (a_1^{-1}+a_2^{-1}-a_3^{-1})^2$, and the $\SO(N)$ parity-flip minimal manifold $\RP^{m-1}$. Fourth, we establish a four-regime dynamical spectral-gap structure for $-\mathcal{L}_{G,\beta A}$: strong-coupling Bakry--\'Emery LSI and spectral-gap lower bounds, two-sided subcritical $\Theta(\beta)$ bounds (via a self-contained Witten-commutator and IMS localization proof valid even at degenerate saddles), one-sided spectral-gap and LSI upper bounds in the critical Dashen $\phi^4$ ($O(\beta^{1/2})$) and supercritical CP-freezing ($\beta^{2+d_G/2} e^{-\beta\Delta E_{\CP}(A)}$) regimes, and the exact two-sided $\SO(N)$ Goldstone limit $\lim_{\beta\to\infty}\lambda_1(\SO(N),\beta A) = m/4$ for every lowest-singular-value multiplicity $m \ge 2$. Fifth, specializing classical negative-dimension Jack duality ($\Og(N) \leftrightarrow \Sp(-2n)$) and Baik--Rains Toeplitz--Hankel factorizations to anisotropic BGW cumulants, we obtain explicit central-moment variance ($K_2^G \le 0$) and skewness ($K_3^G$) laws and a non-asymptotic Schur hook-length exponential decay bound on the $\U(N)$ winding-sector variance $\chi_{\mathrm{top},N}(\lambda)$ for $0 < \lambda < 2/e$. Finite-dimensional polynomial algebraic certificates (33 audited pure-\texttt{Init} Lean~4.36.0 items: 19 core proof certificates, 11 helper/polynomial checks, and 3 arithmetic smoke tests, with zero \texttt{sorry} and zero \texttt{Classical.choice}), zero-float certificates, 55-digit interval enclosures, and adversarial matrix tests are archived in a public MIT repository.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Br\'ezin--Gross--Witten model; lattice Yang--Mills theory; Bakry--\'Emery curvature; Dashen $\theta=\pi$ transition; spectral gap; log-Sobolev inequality; Jack polynomials; negative-dimension duality; Lean~4 formal verification.
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+The external-field one-link integral over a classical compact Lie group $G \in \{\U(N),\allowbreak \SU(N),\allowbreak \SO(N),\allowbreak \Sp(n)\}$,
+\begin{equation}
+\label{eq:bgw_def}
+Z_G(A) := \int_G \exp\!\big(-V_A(U)\big)\,dU, \qquad
+V_A(U) := -\RePart\Tr(A^\dagger U),
+\end{equation}
+and its associated Gibbs probability measure $d\mu_{G,A}(U) := Z_G(A)^{-1} e^{-V_A(U)}\,dU$ (where $dU$ is normalized Haar measure), occupy a central crossroads in mathematical physics. Introduced by Br\'ezin and Gross~\cite{BrezinGross1980} and Gross and Witten~\cite{GrossWitten1980} in the large-$N$ study of two-dimensional and strong-coupling lattice quantum chromodynamics (see also~\cite{BarsGreen1979,BrowerRossiTan1981,GrossNewman1991,MironovMorozovSemenoff1996}), the measure $d\mu_{G,A}$ plays two fundamental roles simultaneously:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact conditional link measure in $D$-dimensional lattice gauge theory:} In pure $D$-dimensional Wilson lattice Yang--Mills theory on any lattice (including $\Z^4$), conditioning on all link variables outside a single edge $e$ yields precisely $d\mu_{G,A_e}(U_e)$, where $A_e = \beta \sum_{p \ni e} U_{\mathrm{staple}(p)}$ is the sum of the $2(D-1)$ plaquette staples incident to $e$. Heat-bath algorithms~\cite{Creutz1980,CabibboMarinari1982} and single-link Langevin dynamics sample $d\mu_{G,A_e}$ directly, and in four-dimensional gauge configurations the staple matrix $A_e$ is generically strongly anisotropic, with singular values that can approach degeneracy or zero and (on $\SU(N)$ or $\SO(N)$) arbitrary determinant phase or sign.
+\item \emph{Chiral QCD $\varepsilon$-regime and $\theta$-vacuum partition function:} For $G = \SU(N)$ with external mass matrix $A = e^{i\theta/N}\diag(a_1,\dots,a_N)$, the integral~\eqref{eq:bgw_def} is precisely the leading-order Leutwyler--Smilga~\cite{LeutwylerSmilga1992} finite-volume QCD partition function at vacuum angle $\theta$, governing spontaneous CP violation at $\theta = \pi$ via the classical Dashen--Witten--Creutz criterion~\cite{Dashen1971,Witten1980,Creutz1995,Smilga1999}, while the orthogonal and symplectic groups govern the Dyson $\beta_D = 1, 4$ chiral symmetry classes~\cite{Verbaarschot1994,ForresterWitte2002}.
+\end{enumerate}
+
+Despite four decades of study of the partition function $Z_G(A)$ as an integrable $\tau$-function of the Painlev\'e~III' and KdV hierarchies~\cite{MironovMorozovSemenoff1996,ForresterWitte2002,Alexandrov2018}, and recent applications of Bakry--\'Emery Ricci curvature to strong-coupling lattice Yang--Mills dynamics~\cite{Chatterjee2019,ShenZhuZhu2023}, the \emph{exact anisotropic external-field Hessian floor} across the four classical Lie groups, its interaction with the topological determinant constraint on $\SU(N)$, and the resulting \emph{complete four-regime Langevin spectral-gap phase diagram} of $d\mu_{G,A}$ have not been systematically determined. In particular, standard operator-norm bounds estimate the Hessian of $V_A(U) = -\RePart\Tr(A^\dagger U)$ uniformly from below by $-\|A\|_{\mathrm{op}} = -a_1$, overlooking both the Lie-algebraic constraints ($\Tr X = 0$ on $\su(N)$, skew-symmetry on $\so(N)$) and the topological parity obstruction $-I_N \notin \SU(N)$ when $N$ is odd (most notably for four-dimensional QCD's gauge group $\SU(3)$).
+
+In this paper we determine the exact Bakry--\'Emery curvature floor, the non-Abelian critical-point and $\theta$-vacuum landscape, the four-regime dynamical spectral-gap phase diagram (including the exact $\SO(N)$ Goldstone limit $m/4$), and the anisotropic finite-$N$ cumulant and topological-decay structure of $d\mu_{G,A}$ across $\U(N)$, $\SU(N)$, $\SO(N)$, and $\Sp(n)$. Every analytic theorem is proved from first principles in Sections~\ref{sec:prelim}--\ref{sec:proof_thm5}, while the finite-dimensional polynomial and integer-SOS algebraic identities, 55-digit outward-rounded interval enclosures, and adversarial matrix tests are independently machine-verified.
+
+\subsection{Conventions and Canonical Normal Forms}
+\label{sec:conventions}
+
+We equip each compact Lie group $G \subset \U(M)$ ($M = N$ for $\U(N), \SU(N), \SO(N)$ and $M = 2n$ for $\Sp(n) = \{U \in \U(2n) : U^T J U = J\}$ with $J = \begin{pmatrix}0 & I_n\\ -I_n & 0\end{pmatrix}$) with the canonical bi-invariant Frobenius (Hilbert--Schmidt) inner product on its Lie algebra $\g \subset \ufrak(M)$:
+\begin{equation}
+\label{eq:frob_metric}
+\langle X, Y \rangle_{\g} := \Tr(X^\dagger Y) = -\Tr(X Y), \qquad X, Y \in \g.
+\end{equation}
+By left and right invariance of Haar measure and of the bi-invariant metric~\eqref{eq:frob_metric}, replacing $A$ by $L A R^\dagger$ with $L, R \in G$ induces an isometry of $(G, d\mu_{G,A})$. Every external field $A$ therefore reduces to a canonical diagonal form:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item $G = \U(N)$: $A = \diag(a_1, \dots, a_N)$ with singular values $a_1 \ge a_2 \ge \dots \ge a_N \ge 0$.
+\item $G = \SU(N)$ ($N \ge 2$): $A = e^{i\theta/N}\diag(a_1,\dots,a_N)$ with $a_1 \ge \dots \ge a_N \ge 0$ and chiral phase $\theta = \arg\det A \in (-\pi,\pi]$ (when $a_N = 0$, the phase $\theta$ is removable and may be set to $0$).
+\item $G = \SO(N)$ ($N \ge 2$, real $A \in M_N(\R)$): $A = \diag(a_1, \dots, a_{N-1}, \sigma a_N)$ with $a_1 \ge \dots \ge a_N \ge 0$ and parity sign $\sigma = \sign\det A \in \{+1, -1\}$.
+\item $G = \Sp(n)$ ($n \ge 1$, quaternionic $A \in M_{2n}(\C)$ with $A J = J \bar{A}$): $A = \diag(a_1,\dots,a_n,\allowbreak a_1,\dots,a_n)$ with Kramers-doubled singular values $a_1 \ge \dots \ge a_n \ge 0$.
+\end{itemize}
+For any vector $h = (h_1, \dots, h_N) \in \R^N$ ($N \ge 2$), let $Q_\perp \in \R^{N \times (N-1)}$ be an isometry onto $\mathbf{1}^\perp = \{x \in \R^N : \sum_{k=1}^N x_k = 0\}$, and define the traceless Rayleigh extrema
+\begin{equation}
+\label{eq:secular_def}
+\mu_{\min}(h) := \min_{\substack{\sum x_k = 0 \\ \sum x_k^2 = 1}} \sum_{k=1}^N h_k x_k^2
+= \lambda_{\min}(Q_\perp^T \diag(h) Q_\perp), \qquad
+\mu_{\max}(h) := -\mu_{\min}(-h).
+\end{equation}
+When $h_1 < \dots < h_N$ are distinct, $\mu_{\min}(h)$ is the unique smallest root of the secular equation $\sum_{k=1}^N (h_k - \mu)^{-1} = 0$, strictly interlacing $h_1 < \mu_{\min}(h) < h_2$. Finally, for any $w \in \R_{\ge 0}^N$ and $\alpha \in \R$, define the $2\pi$-periodic \emph{Dashen chiral variational functional}
+\begin{equation}
+\label{eq:dashen_functional}
+M_N(w; \alpha) := \max_{\substack{\psi \in \R^N \\ \sum_{k=1}^N \psi_k \equiv \alpha \pmod{2\pi}}} \sum_{k=1}^N w_k \cos\psi_k,
+\end{equation}
+which depends only on $\alpha \bmod 2\pi$ and satisfies $M_N(w; -\alpha) = M_N(w; \alpha)$ via $\psi \mapsto -\psi$.
+
+\subsection{Summary of Main Theorems}
+\label{sec:main_results}
+
+Let $-\mathcal{L}_{G,\beta A} := -\Delta_G + \beta \langle \nabla V_A, \nabla \cdot \rangle$ denote the reversible BGW Langevin diffusion generator on $L^2(G, d\mu_{G,\beta A})$ associated with the Dirichlet form $\mathcal{E}_{G,\beta A}(f,f) = \int_G \|\nabla f\|_{\g}^2 \, d\mu_{G,\beta A}$, with spectral gap $\lambda_1(G,\beta A)$ and logarithmic Sobolev constant $\alpha_{\LSI}(G,\beta A)$. Set
+\[
+\Lambda_{\min}(G, A) := \inf_{U \in G} \lambda_{\min}\!\big(\Hess_G V_A(U)\big), \qquad
+\kappa_{\mathrm{BE}}(G, A) := \rho_G + \Lambda_{\min}(G, A),
+\]
+where $\rho_G$ is the bi-invariant Ricci curvature constant of $(G, \langle\cdot,\cdot\rangle_{\g})$.
+
+\begin{theorem}[Exact Pointwise Hessian Floor, Bi-Invariant Ricci Constants, and Non-Abelian Horn--Dashen Minimax Duality]
+\label{thm:be_duality}
+Under the Frobenius metric~\eqref{eq:frob_metric}, the bi-invariant Ricci curvature satisfies $\Ric_G = \rho_G I_{\g}$ on simple factors with exact constants
+\begin{equation}
+\label{eq:ricci_constants}
+\rho_{\SU(N)} = \frac{N}{2}\;(N \ge 2), \qquad
+\rho_{\SO(N)} = \frac{N-2}{4}\;(N \ge 3), \qquad
+\rho_{\Sp(n)} = \frac{n+1}{2}\;(n \ge 1),
+\end{equation}
+while $\Ric_{\U(N)} = 0$ on $\ufrak(1)$ and $\frac{N}{2} I$ on $\su(N)$. For every $U \in G$, let $H(U) := \frac{1}{2}(A^\dagger U + U^\dagger A)$ have sorted eigenvalues $h_1 \le h_2 \le \dots \le h_N$ (with Kramers-doubled eigenvalues $h_1,h_1,\dots,h_n,h_n$ on $\Sp(n)$).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item \textup{(Pointwise off-diagonal elimination)} At every $U \in G$,
+\begin{align*}
+\lambda_{\min}(\Hess_{\U(N)} V_A(U)) &= h_1, &
+\lambda_{\min}(\Hess_{\Sp(n)} V_A(U)) &= h_1, \\
+\lambda_{\min}(\Hess_{\SO(N)} V_A(U)) &= \frac{h_1 + h_2}{2}, &
+\lambda_{\min}(\Hess_{\SU(N)} V_A(U)) &= \mu_{\min}(h_1, \dots, h_N).
+\end{align*}
+\item \textup{(Global curvature floor across classical groups)} Over all $U \in G$,
+\begin{align*}
+\Lambda_{\min}(\U(N), A) &= -a_1, &
+\Lambda_{\min}(\Sp(n), A) &= -a_1, \\
+\Lambda_{\min}(\SO(N), A) &= -\frac{a_1 + a_2}{2}\;\;(N \ge 3,\;\sigma=\pm 1), &
+\Lambda_{\min}(\SO(2), A) &= -\frac{|a_1 + \sigma a_2|}{2}.
+\end{align*}
+\item \textup{(Non-Abelian Horn--Dashen minimax duality on $\SU(N)$)} For every $N \ge 2$, every $a_1 \ge \dots \ge a_N \ge 0$, and every $\theta \in (-\pi, \pi]$, the global Hessian infimum over all (including non-diagonal) $U \in \SU(N)$ reduces exactly to the Abelian Dashen dual problem
+\begin{equation}
+\label{eq:horn_dashen}
+\Lambda_{\min}(\SU(N), A; \theta) = -\max_{\substack{x \in \R^N \\ \sum x_k = 0,\; \sum x_k^2 = 1}} M_N\!\big((a_1 x_1^2, \dots, a_N x_N^2);\; N\pi - \theta\big).
+\end{equation}
+In particular, in the unfrustrated sector $N\pi - \theta \equiv 0 \pmod{2\pi}$ (even $N$ at $\theta = 0$, or odd $N$ at $\theta = \pi$),
+\begin{equation}
+\label{eq:unfrustrated_floor}
+\Lambda_{\min}(\SU(N), A; \theta) = -\mu_{\max}(a_1, \dots, a_N) \in \left[-a_1,\; -\frac{N-1}{N} a_1\right],
+\end{equation}
+strictly improving the operator-norm bound $-a_1$ whenever $a_1 > a_2$.
+\end{enumerate}
+\end{theorem}
+
+The parity-frustrated sector $N\pi - \theta \equiv \pi \pmod{2\pi}$ (odd $N$ at $\theta = 0$, including $\SU(3)$, and even $N$ at $\theta = \pi$) is governed by a sharp rank dichotomy: denoting by $\Lambda_{\min}^{\CP}(\SU(N), A; \theta_{\mathrm{frust}})$ the Hessian infimum restricted to CP-invariant matrices, one has $\Lambda_{\min} = \Lambda_{\min}^{\CP}$ identically for $N \le 3$, whereas for every $N \ge 4$ sufficiently anisotropic external fields satisfy $\Lambda_{\min} < \Lambda_{\min}^{\CP}$ strictly.
+
+\begin{theorem}[The $N \le 3$ vs.\ $N \ge 4$ Bakry--\'Emery Curvature CP-Breaking Dichotomy]
+\label{thm:cp_dichotomy}
+Consider $\SU(N)$ in the parity-frustrated sector $N\pi - \theta \equiv \pi \pmod{2\pi}$ with singular values $a_1 \ge \dots \ge a_N \ge 0$, where CP-invariance of $U \in \SU(N)$ means $\tilde{U} := -e^{-i\theta/N} U \in \Og^-(N)$ (i.e., $U \in \SO(N)$ when $\theta = 0$ and $N$ is odd, or $U = e^{2\pi i/N}\overline{U}$ when $\theta = \pi$ and $N$ is even), and set $\Lambda_{\min}^{\CP}(\SU(N), A; \theta) := \inf_{\tilde{U} \in \Og^-(N)} \lambda_{\min}(\Hess_{\SU(N)} V_A(U))$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item \textup{(CP-invariant attainment for $N = 2$ and $N = 3$)}
+For $N = 2$ ($\theta = \pi$), $\Lambda_{\min}(\SU(2), A; \pi) = \Lambda_{\min}^{\CP}(\SU(2), A; \pi) = -\frac{1}{2}(a_1 - a_2)$. For $N = 3$ ($\theta = 0$, four-dimensional QCD), for \emph{every} $a_1 \ge a_2 \ge a_3 \ge 0$, the global Hessian infimum on $\SU(3)$ is attained at the CP-invariant diagonal flip $U = \diag(-1,-1,+1) \in \SU(3)$, so $\Lambda_{\min}(\SU(3), A; 0) = \Lambda_{\min}^{\CP}(\SU(3), A; 0)$, with exact closed-form value
+\begin{equation}
+\label{eq:su3_exact_floor}
+\begin{aligned}
+\Lambda_{\min}(\SU(3), A; 0) &= -\mu_{\max}(a_1, a_2, -a_3) \\
+&= -\frac{a_1 + a_2 - a_3 + \sqrt{a_1^2 + a_2^2 + a_3^2 - a_1 a_2 + a_1 a_3 + a_2 a_3}}{3}.
+\end{aligned}
+\end{equation}
+(When $a_1 = a_2 = a_3 > 0$, unitary conjugates $W\diag(-1,-1,+1)W^\dagger$ achieve the same floor, so the dichotomy concerns attainment $\Lambda_{\min} = \Lambda_{\min}^{\CP}$ rather than uniqueness.) Equivalently, for $a_1 > 0$ under the bijective rational parametrization $a_3 = z$, $a_2 = z+y$, $\mu = z+y+x$, and $D a_1 = D\mu + x(2z+y+x)$ ($x,y,z \ge 0$, $D := 2x+y+2z > 0$; the case $a_1 = a_2 = a_3 = 0$ is trivial) and half-angle tangent substitution $t_j = \tan(\psi_j/2)$ (reduced to polynomial form by hand in Section~\ref{sec:proof_thm2}), both $3\mu \ge \sum a_k \cos\psi_k$ and $P(\mu; a_1\cos\psi_1, a_2\cos\psi_2, a_3\cos\psi_3) \ge 0$ admit explicit P\'olya--Handelman-type integer certificates (sums of squares plus positive even-degree monomials in $(x,y,z) \ge 0$: 1 square + 22 monomials for the trace condition, and 6 squares + 70 monomials for the secular condition) over $\Z[x,y,z,t_1,t_2]$.
+\item \textup{(CP-breaking for every $N \ge 4$ and exact CP-invariant floor)}
+For every $N \ge 4$ and the single-spike family $A_r = e^{i\theta_{\mathrm{frust}}/N}\diag(r, 1, \dots, 1)$ ($r \ge 1$) in the frustrated sector, let $v_{\mathrm{flip}}(r) := \mu_{\max}(r, 1, \dots, 1,\allowbreak -1)$ and let
+\begin{equation}
+\label{eq:vsym_def}
+v_{\mathrm{sym}}(r) := \max_{\alpha \in [0, \pi/(N-1)]} \left(\frac{N-1}{N} r \cos\alpha + \frac{1}{N} \cos\!\left(\frac{\pi - \alpha}{N-1}\right)\right)
+\end{equation}
+be the symmetric CP-broken branch attained at
+\[
+x = \left(\sqrt{\frac{N-1}{N}},\; -\frac{1}{\sqrt{N(N-1)}},\; \dots,\; -\frac{1}{\sqrt{N(N-1)}}\right) \in \mathbf{1}^\perp.
+\]
+Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.5em,itemsep=1pt]
+\item Over \emph{all} (including non-diagonal) CP-invariant matrices $U \in \SU(N)$ ($\tilde{U} \in \Og^-(N)$), the exact global CP-invariant curvature floor is identically $\Lambda_{\min}^{\CP}(\SU(N), A_r; \theta_{\mathrm{frust}}) = -v_{\mathrm{flip}}(r)$.
+\item One has $v_{\mathrm{sym}}'(r) > v_{\mathrm{flip}}'(r)$ for every $r > 1$ (and for the right-derivative $v_{\mathrm{flip}}'(1^+) = \frac{N-2}{N-1}$ at $r = 1$) and every $N \ge 4$, $v_{\mathrm{sym}}(1) < 1 = v_{\mathrm{flip}}(1)$, and $\lim_{r\to\infty}(v_{\mathrm{sym}}(r) - v_{\mathrm{flip}}(r)) = \frac{1}{N}\big(\cos\frac{\pi}{N-1} - \frac{N-3}{N-1}\big) > 0$. Consequently, there exists a unique crossing $r_c^{\mathrm{sym}}(N) > 1$ of $v_{\mathrm{sym}}(r) = v_{\mathrm{flip}}(r)$ such that for every $r > r_c^{\mathrm{sym}}(N)$,
+\[
+\Lambda_{\min}(\SU(N), A_r; \theta_{\mathrm{frust}}) \le -v_{\mathrm{sym}}(r) < -v_{\mathrm{flip}}(r) = \Lambda_{\min}^{\CP}(\SU(N), A_r; \theta_{\mathrm{frust}}),
+\]
+so every global Bakry--\'Emery curvature minimizer is non-CP-invariant (breaking CP into a complex-conjugate pair of $\SU(N)$ matrices), and the true CP-breaking threshold satisfies $r_c(N) \le r_c^{\mathrm{sym}}(N)$. Moreover, $r_c^{\mathrm{sym}}(N)$ obeys the certified upper bounds $r_c^{\mathrm{sym}}(4) < 7$, $r_c^{\mathrm{sym}}(5) < 4$, $r_c^{\mathrm{sym}}(6) < 3$, $r_c^{\mathrm{sym}}(7) < 3$, and the exact large-$N$ asymptotic expansion
+\begin{equation}
+\label{eq:rc_asymp}
+r_c^{\mathrm{sym}}(N) = 1 + \frac{\pi^2}{2(N-1)} + \frac{\pi^4}{8(N-1)^2} + O(N^{-3}) \qquad (N \to \infty).
+\end{equation}
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+Next, we turn from the global curvature floor to the global critical-point landscape of $V_A(U)$ itself, establishing complete non-Abelian Abelianization, exact Morse indices, the universal second-order ($\phi^4$) character of the Dashen transition, and the exact rational CP barrier for $\SU(3)$.
+
+\begin{theorem}[Non-Abelian Abelianization, Morse Theory, Universal $\phi^4$ Dashen Transition, Exact Heron $\SU(3)$ Barrier, and $\SO(N)$ Minimal Manifold]
+\label{thm:morse_dashen}
+Let $A$ have canonical singular values $a_1 \ge \dots \ge a_N > 0$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item \textup{(Non-Abelian Abelianization)} Every critical point $U \in G$ of $V_A(U) = -\RePart\Tr(A^\dagger U)$ satisfies $A^\dagger U - U^\dagger A = 2i\lambda I_M$, with $\lambda = 0$ on $\U(N), \SO(N), \Sp(n)$ and $\lambda \in \R$ on $\SU(N)$. Consequently $A^\dagger U$ is normal and commutes with $A^\dagger A$: every critical point block-diagonalizes into the singular eigenspaces of $A^\dagger A$, and when $a_1 > \dots > a_N > 0$ are distinct, every critical point on $\SU(N)$ (with canonical $A = e^{i\theta/N}\diag(a)$) is diagonal, $U = e^{i\theta/N}\diag(e^{i\tilde{\phi}_1},\dots,e^{i\tilde{\phi}_N}) \in \SU(N)$ (equivalently $\tilde{U} := e^{-i\theta/N} U = \diag(e^{i\tilde{\phi}_1},\dots,e^{i\tilde{\phi}_N})$), solving $a_j \sin\tilde{\phi}_j = \lambda$ with $\sum_{j=1}^N \tilde{\phi}_j \equiv -\theta \pmod{2\pi}$.
+\item \textup{(All-$N$ Dashen $\theta=\pi$ classification and second-order $\phi^4$ criticality)} On $\SU(N)$ at $\theta = \pi$ with canonical field $A = e^{i\pi/N}\diag(a_1,\dots,a_N)$, let $\Delta_H(A) := \sum_{j=1}^{N-1} a_j^{-1} - a_N^{-1}$, let $\mathcal{C}(U) := e^{2\pi i/N}\overline{U}$ denote the exact CP involution on $\SU(N)$ preserving $V_A$, and let $U_{\mathrm{inv}} := e^{i\pi/N}\diag(1,\dots,1,-1) \in \SU(N)$ (equivalently $\tilde{U}_{\mathrm{inv}} := e^{-i\pi/N} U_{\mathrm{inv}} = \diag(1,\dots,1,-1)$ with $\det \tilde{U}_{\mathrm{inv}} = -1$ and energy $E_{\mathrm{inv}} = -(\sum_{j=1}^{N-1} a_j - a_N)$).
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item If $\Delta_H(A) < 0$ (subcritical), $U_{\mathrm{inv}}$ is the unique local (and global) minimum of $V_A$ on $\SU(N)$, with strictly positive Hessian floor $\lambda_{\min}(\Hess V_A(U_{\mathrm{inv}})) = \mu_{\min}(a_1,\dots,\allowbreak a_{N-1},\allowbreak -a_N) > 0$.
+\item If $\Delta_H(A) = 0$ (critical Dashen hypersurface), then for $N = 2$ ($a_1 = a_2$) one has $A = i a_1 I_2$ and $V_A(U) = -a_1 \ImPart\Tr(U) \equiv 0$ identically on all of $\SU(2)$ (because $\Tr(U) \in \R$ for every $U \in \SU(2)$), so the global minimum set is the entire group $\SU(2) \cong S^3$ (whose intersection with the Cartan torus is $S^1$). By contrast, for \emph{every} $N \ge 3$, $U_{\mathrm{inv}}$ is the unique global minimum on $\SU(N)$ with a one-dimensional zero mode $v_* = \|v_{\mathrm{raw}}\|_2^{-1}\allowbreak \diag(i a_1^{-1},\dots,\allowbreak i a_{N-1}^{-1},\allowbreak -i a_N^{-1}) \in \su(N)$ ($v_{\mathrm{raw}} = (a_1^{-1},\dots,a_{N-1}^{-1},-a_N^{-1})$), identically vanishing cubic Taylor term on the entire Lie algebra $\su(N)$, and strictly positive quartic coefficient
+\begin{equation}
+\label{eq:quartic_c4}
+c_4(A) := \frac{1}{24\|v_{\mathrm{raw}}\|_2^4}\left(\frac{1}{a_N^3} - \sum_{j=1}^{N-1}\frac{1}{a_j^3}\right) > 0,
+\end{equation}
+proving that the Dashen transition is universally second-order ($\phi^4$) for every $N \ge 3$.
+\item If $\Delta_H(A) > 0$ (supercritical, $N \ge 3$), then $V_A$ has exactly two isolated CP-conjugate global minima $U_\pm = e^{i\pi/N}\diag(e^{\pm i\phi_1^*},\dots,e^{\pm i\phi_N^*}) \in \SU(N)$ ($U_- = \mathcal{C}(U_+)$, $a_j\sin\phi_j^* = \lambda^* > 0$, $\sum_{j=1}^N \phi_j^* = \pi$). Moreover, every $U \in \SU(N)$ for which $\tilde{U} := e^{-i\pi/N} U$ has $-1$ in its spectrum satisfies $V_A(U) \ge E_{\mathrm{inv}}$; hence the sublevel set $\Omega := \{U \in \SU(N) : V_A(U) < E_{\mathrm{inv}}\}$ carries a locally constant, CP-odd principal spectral winding $W(U) = \frac{1}{\pi}\sum_{j=1}^N \operatorname{Arg}(\lambda_j(\tilde{U})) \in 2\Z + 1$ and splits into strictly disjoint CP-conjugate open sets $\Omega_+ = \{U \in \Omega : W(U) \ge +1\} \ni U_+$ and $\Omega_- = \mathcal{C}(\Omega_+) = \{U \in \Omega : W(U) \le -1\} \ni U_-$ separated by the exact barrier $\Delta E_{\CP}(A) := E_{\mathrm{inv}} - V_A(U_+) > 0$ (and for $N \in \{3,4,5\}$, $U_\pm$ are the sole critical points in $\Omega$). At $U_{\mathrm{inv}}$, the Morse index is $\ind(U_{\mathrm{inv}}) = 1$ with Hessian nullity $2(m-1)$ where $m = \#\{j : a_j = a_N\}$ (so $U_{\mathrm{inv}}$ is a non-degenerate index-$1$ saddle whenever $a_{N-1} > a_N$). For $N = 3$ ($\SU(3)$), the CP barrier has the exact rational Heron formula
+\begin{equation}
+\label{eq:heron_barrier}
+\Delta E_{\CP}(\SU(3); a_1, a_2, a_3) = \frac{a_1 a_2 a_3}{2}\left(\frac{1}{a_1} + \frac{1}{a_2} - \frac{1}{a_3}\right)^2 > 0,
+\end{equation}
+and for all $N \ge 3$ near $\Delta_H(A) \downarrow 0$, $\Delta E_{\CP}(A) = \frac{3 \Delta_H(A)^2}{2(a_N^{-3} - \sum_{j<N} a_j^{-3})} + O(\Delta_H^3)$.
+\end{itemize}
+\item \textup{($\SO(N)$ parity-flip classification)} On $\SO(N)$ ($N \ge 2$) with $\det A < 0$, take canonical form $A = \diag(a_1,\dots,\allowbreak a_{N-1},\allowbreak -a_N)$ ($a_1 \ge \dots \ge a_N > 0$). If $a_{N-1} > a_N$, then $O = I_N$ is the unique global minimum with exact Hessian floor $\frac{1}{2}(a_{N-1} - a_N) > 0$. If instead $a_{N-m} > a_{N-m+1} = \dots = a_N$ with multiplicity $m \ge 2$ (setting $a_0 := +\infty$), the global minimum set of $V_A$ on $\SO(N)$ is the smooth compact $(m-1)$-dimensional submanifold
+\begin{equation}
+\label{eq:so_rp_manifold}
+\mathcal{M}_{\min} = \big\{\diag\!\big(I_{N-m},\; (I_m - 2 v v^T)\diag(1,\dots,1,-1)\big) : v \in S^{m-1}\big\} \cong \RP^{m-1}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The curvature dichotomy (Theorems~\ref{thm:be_duality}--\ref{thm:cp_dichotomy}) and the Morse classification (Theorem~\ref{thm:morse_dashen}) directly determine the dynamical phase diagram of the reversible BGW Langevin diffusion across all four regimes.
+
+\begin{theorem}[Four-Regime Dynamical Spectral-Gap Structure and Strong-Coupling Log-Sobolev Bounds]
+\label{thm:dynamical_gap}
+Consider the reversible BGW Langevin diffusion $-\mathcal{L}_{G,\beta A} = -\Delta_G + \beta \langle \nabla V_A, \nabla\cdot\rangle$ on $(G, d\mu_{G,\beta A})$ with $a_1 \ge \dots \ge a_N > 0$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item \textup{(Strong-coupling Bakry--\'Emery LSI and spectral-gap lower bound)} Whenever $G \in \{\SU(N),\allowbreak \SO(N),\allowbreak \Sp(n)\}$ (with $N \ge 3$ for $\SO(N)$) and $0 \le \beta < \rho_G / |\Lambda_{\min}(G,A)|$, the Bakry--\'Emery criterion yields the non-asymptotic lower bound
+\begin{equation}
+\label{eq:be_mixing}
+\lambda_1(G, \beta A) \ge \alpha_{\LSI}(G, \beta A) \ge \rho_G + \beta \Lambda_{\min}(G, A) > 0.
+\end{equation}
+In particular, the certified fast-mixing threshold $\beta_{\mathrm{BE}}(G,A) = \rho_G / |\Lambda_{\min}(G,A)|$ equals $\frac{N-2}{2(a_1+a_2)}$ on $\SO(N)$ ($N \ge 3$), $\frac{n+1}{2a_1}$ on $\Sp(n)$, $\frac{N}{2\mu_{\max}(a)}$ on unfrustrated $\SU(N)$, and $\frac{3}{2\mu_{\max}(a_1,a_2,-a_3)}$ (with the explicit radical formula~\eqref{eq:su3_exact_floor}) on $\SU(3)$ at $\theta = 0$, strictly improving the operator-norm threshold $\rho_G/a_1$ on $\SO(N)$ ($N \ge 3$), unfrustrated $\SU(N)$, and $\SU(3)$ at $\theta = 0$ whenever $a_1 > a_2$ (while matching $\rho_{\Sp(n)}/a_1$ on $\Sp(n)$).
+\item \textup{(Regime I: Two-sided subcritical $\Theta(\beta)$ spectral-gap bounds)} Whenever $V_A$ has a unique non-degenerate global minimum $U_0 \in G$ with $\kappa_0 := \lambda_{\min}(\Hess_G V_A(U_0)) > 0$ and every other critical point $U_* \in \operatorname{Crit}(V_A) \setminus \{U_0\}$ satisfies $\lambda_{\min}(\Hess_G V_A(U_*)) < 0$ (even if $U_*$ is degenerate; this holds for arbitrary $a_1 \ge \dots \ge a_N > 0$ on $\U(N)$, $\Sp(n)$, $\SO(N)$ with $\sigma = +1$, $\SO(N)$ with $\sigma = -1$ and $a_{N-1} > a_N$, $\SU(N)$ at $\theta = \pi$ with $\Delta_H(A) < 0$ for all $N \ge 2$, and $\SU(N)$ at $\theta = 0$ for $N \in \{2, 3\}$), there exist constants $0 < c_1(A,G) \le \kappa_0$ and $\beta_0(A,G) > 0$ such that for all $\beta \ge \beta_0$,
+\begin{equation}
+\label{eq:regime1}
+c_1(A,G)\,\beta \le \lambda_1(G, \beta A) \le \kappa_0\,\beta + O(\beta^{1/2}).
+\end{equation}
+\item \textup{(Regime II: One-sided critical Dashen $\phi^4$ upper bound $O(\beta^{1/2})$)} On $\SU(N)$ ($N \ge 3$) at $\theta = \pi$ with $\Delta_H(A) = 0$, there exist constants $C_{\mathrm{crit}}(A) > 0$ and $\beta_0(A) > 0$ such that for all $\beta \ge \beta_0(A)$,
+\begin{equation}
+\label{eq:regime2}
+\alpha_{\LSI}(\SU(N), \beta A; \pi) \le \lambda_1(\SU(N), \beta A; \pi) \le C_{\mathrm{crit}}(A)\,\beta^{1/2}.
+\end{equation}
+\item \textup{(Regime III: One-sided supercritical exponential CP-freezing upper bound)} On $\SU(N)$ ($N \ge 3$) at $\theta = \pi$ with $\Delta_H(A) > 0$, letting $d_G = N^2 - 1$, there exist constants $C_{A,N} > 0$ and $\beta_0(A) > 0$ such that for all $\beta \ge \beta_0(A)$,
+\begin{equation}
+\label{eq:regime3}
+\alpha_{\LSI}(\SU(N), \beta A; \pi) \le \lambda_1(\SU(N), \beta A; \pi) \le C_{A,N}\,\beta^{2 + d_G/2}\, e^{-\beta \Delta E_{\CP}(A)},
+\end{equation}
+with zero $\varepsilon$-loss in the exact exponent $\Delta E_{\CP}(A) > 0$ (and explicit closed-form exponent~\eqref{eq:heron_barrier} for $\SU(3)$).
+\item \textup{(Regime IV: Exact two-sided $\SO(N)$ Goldstone spectral-gap limit)} On $\SO(N)$ ($N \ge 2$) with $\det A < 0$ and lowest singular value multiplicity $m \ge 2$ ($a_{N-m} > a_{N-m+1} = \dots = a_N > 0$), the spectral gap converges to the exact intrinsic Laplace--Beltrami gap of $(\mathcal{M}_{\min}, g_{\mathrm{Frob}}) \cong (\RP^{m-1}, 8 g_{S^{m-1}})$:
+\begin{equation}
+\label{eq:regime4}
+\lim_{\beta \to \infty} \lambda_1(\SO(N), \beta A) = \frac{m}{4},
+\end{equation}
+while for every finite $\beta \ge 0$ the elementary matrix-entry test function $f(O) = O_{N-1,N}$ yields the explicit non-asymptotic bound $\lambda_1(\SO(N), \beta A) \le \frac{1 - \mathbb{E}_\mu[O_{N-1,N}^2]}{2\,\mathbb{E}_\mu[O_{N-1,N}^2]}$ (whose $\beta \to \infty$ limit is $\frac{m(m+2)-4}{8}$, coinciding with $\frac{m}{4} = \frac{1}{2}$ at $m = 2$).
+\end{enumerate}
+\end{theorem}
+
+Finally, we connect the finite-$N$ algebraic structure of the BGW partition functions $Z_G(A)$ across $\Og(N)$, $\U(N)$, $\SU(N)$, $\SO(N)$, and $\Sp(n)$ by specializing classical negative-dimension Jack-polynomial duality and Baik--Rains Toeplitz--Hankel factorizations to anisotropic BGW cumulants and establishing an unconditional non-asymptotic Schur hook-length exponential decay bound for the topological susceptibility in strong coupling.
+
+\begin{theorem}[Anisotropic Negative-Dimension Jack Cumulants, Recalled Baik--Rains Factorizations, and Unconditional Schur-Hook Topological Decay]
+\label{thm:integrability}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item \textup{(All-order negative-dimension Jack duality)} For $X_{\Og} = A_{\Og}^T A_{\Og}$ ($N \times N$, power sums $p_k = \Tr(X_{\Og}^k)$), $X_{\U} = A_{\U}^\dagger A_{\U}$ ($N \times N$), and quaternionic $Y_{\Sp} = \diag(a_1^2,\dots,a_n^2)$ ($n \times n$, power sums $q_k = \Tr(Y_{\Sp}^k)$, so $\Tr(A_{\Sp}^\dagger A_{\Sp})^k = 2q_k$), the anisotropic BGW partition functions are the matrix-argument Jack hypergeometric functions
+\begin{align*}
+Z_{\Og(N)}(A_{\Og}) &= {}_0F_1^{(2)}\!\left(\frac{N}{2};\,\frac{1}{4} X_{\Og}\right), \qquad
+Z_{\U(N)}(2A_{\U}) = {}_0F_1^{(1)}\!\big(N;\, X_{\U}\big), \\
+Z_{\Sp(n)}(A_{\Sp}) &= {}_0F_1^{(1/2)}\!\big(2n;\, Y_{\Sp}\big),
+\end{align*}
+where $Z_{\U(N)}(2A_{\U}) = \int_{\U(N)} e^{2\RePart\Tr(A_{\U}^\dagger U)}\,dU$. Implementing the classical $\Og(N) \leftrightarrow \Sp(-2n)$ negative-dimension principle~\cite{King1971,Mkrtchyan1981,CvitanovicKennedy1982,Forrester2010} via Macdonald's Jack-polynomial duality, for every degree $d \ge 1$ the homogeneous cumulant $K_d^{\Og(N)}(p_1,\dots,p_d)$ is a rational function of $N$ (with simple poles in the Pochhammer denominators only at partition-length thresholds $N \in \{1,\dots,d-1\}$, and on the symplectic side at $n \in \{1,\dots,\lfloor d/2\rfloor\}$ corresponding to $\ell(\lambda') > n$) satisfying the exact rational-function identity
+\begin{equation}
+\label{eq:neg_dim_duality}
+K_d^{\Og(N)}\!\big(p_1,\dots,p_d\big)\Big|_{N \mapsto -2n,\; p_k \mapsto -2q_k} = K_d^{\Sp(n)}\!\big(q_1,\dots,q_d\big) \qquad (\forall\, d \ge 1).
+\end{equation}
+\item \textup{(Anisotropic central-moment variance and skewness laws)} Explicitly, for $d = 1, 2, 3$ (valid for $N \ge d$ on $\Og(N), \U(N)$ and $n \ge d$ on $\Sp(n)$), writing $x_i = a_i^2$ and $\bar{x} = \frac{1}{M}\sum_{i=1}^M x_i$,
+\begin{align}
+K_2^{\Og(N)} &= -\frac{\sum_{i=1}^N (x_i - \bar{x})^2}{4N(N-1)(N+2)}, &
+K_3^{\Og(N)} &= \frac{\sum_{i=1}^N (x_i - \bar{x})^3}{3N(N-2)(N-1)(N+2)(N+4)}, \label{eq:k2_var}\\
+K_2^{\U(N)} &= -\frac{\sum_{i=1}^N (x_i - \bar{x})^2}{2N(N-1)(N+1)}, &
+K_3^{\U(N)} &= \frac{2\sum_{i=1}^N (x_i - \bar{x})^3}{3N(N-2)(N-1)(N+1)(N+2)}, \nonumber\\
+K_2^{\Sp(n)} &= -\frac{\sum_{i=1}^n (x_i - \bar{x})^2}{8n(n-1)(2n+1)}, &
+K_3^{\Sp(n)} &= \frac{\sum_{i=1}^n (x_i - \bar{x})^3}{24n(n-2)(n-1)(n+1)(2n+1)}. \label{eq:k3_skew}
+\end{align}
+In particular, $K_2^G(A) \le 0$ for every external field $A$, with $K_2^G(A) = 0$ if and only if $A$ is isotropic ($a_1 = \dots = a_M$), while $K_3^G(A)$ is proportional to the exact third central moment (skewness) of $\{a_i^2\}$.
+\item \textup{(Recalled Baik--Rains Toeplitz--Hankel factorizations and non-asymptotic Schur-hook decay of $\chi_{\mathrm{top}}$)} For isotropic coupling ($e^{2\beta \RePart\Tr U}$ on $\U(N)$, i.e.\ $A = 2\beta I_N$, and $e^{\beta \Tr O}$ on $\Og^\pm(M)$ and $\Sp(n)$, i.e.\ $A = \beta I$), recalling the finite-$N$ Baik--Rains Toeplitz--Hankel factorizations~\cite{BaikRains2001}, for every $n \ge 1$ and every $\beta \in \C$,
+\begin{equation}
+\label{eq:toep_hankel}
+\begin{aligned}
+Z_{\U(2n)}(2\beta I) &= Z_{\SO(2n+1)}(\beta I)\, Z_{\Og^-(2n+1)}(\beta I), \\
+Z_{\U(2n-1)}(2\beta I) &= Z_{\Og^+(2n)}(\beta I)\, Z_{\Sp(n-1)}(\beta I),
+\end{aligned}
+\end{equation}
+with $Z_{\Sp(0)} := 1$. Moreover, for the fixed-winding integral
+\[
+Z_{\U(N)}^{(\nu)}(2\beta I) := \int_{\U(N)} (\det U)^{-\nu} e^{2\beta\RePart\Tr U}\,dU \qquad (\nu \in \Z_{\ge 0})
+\]
+and every $N \ge 1$, $\beta > 0$,
+\begin{equation}
+\label{eq:schur_hook_bound}
+0 < \frac{Z_{\U(N)}^{(\nu)}(2\beta I)}{Z_{\U(N)}^{(0)}(2\beta I)} \le \frac{\beta^{N\nu}}{\prod_{c=0}^{\nu-1} \frac{(N+c)!}{c!}} \le \left(\frac{\beta^N}{N!}\right)^\nu.
+\end{equation}
+Consequently, in the Gross--Witten--Wadia scaling $2\beta = \lambda N$, for every $0 < \lambda < 2/e$ and every $N \ge 1$, the $\U(N)$ winding-sector variance (entering the $\theta$-curvature of $\log Z_{\SU(N)}$ via Fourier decomposition) $\chi_{\mathrm{top},N}(\lambda) := \big(\sum_{\nu\in\Z} \nu^2 Z_{\U(N)}^{(\nu)}\big)/\big(\sum_{\nu\in\Z} Z_{\U(N)}^{(\nu)}\big)$ decays exponentially in $N$:
+\begin{equation}
+\label{eq:chi_top_exp}
+0 < \chi_{\mathrm{top},N}(\lambda) \le \frac{2 r_N(1 + r_N)}{(1 - r_N)^3}, \qquad r_N := \frac{(\lambda N/2)^N}{N!} \le \left(\frac{e\lambda}{2}\right)^N.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Related Work and Attribution}
+\label{sec:related_work}
+
+To clearly separate new contributions from classical foundations, we summarize the relationship of Theorems~\ref{thm:be_duality}--\ref{thm:integrability} to existing literature:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Bakry--\'Emery curvature in lattice Yang--Mills theory:} The bi-invariant Ricci constants~\eqref{eq:ricci_constants} follow classically from Milnor's Killing-form formula~\cite{Milnor1976,Helgason1978}, and Bakry--\'Emery curvature on compact gauge groups has been applied to strong-coupling lattice Yang--Mills Langevin dynamics by Shen, Zhu, and Zhu~\cite{ShenZhuZhu2023} (see also~\cite{Chatterjee2019}). What is new here is the exact anisotropic external-field Hessian analysis: pointwise off-diagonal elimination across all four classical groups (Theorem~\ref{thm:be_duality}(a)--(b)), the unconditional non-Abelian Horn--Dashen minimax duality on $\SU(N)$ (Theorem~\ref{thm:be_duality}(c)), and the universal $N \le 3$ vs.\ $N \ge 4$ CP-breaking curvature dichotomy (Theorem~\ref{thm:cp_dichotomy}).
+\item \emph{Dashen $\theta = \pi$ transition in chiral QCD:} The harmonic-sum criterion $\Delta_H(A) = 0$, the second-order nature of the $\theta = \pi$ transition, and the $\SU(3)$ chiral-Lagrangian vacuum energy go back to Dashen~\cite{Dashen1971}, Witten~\cite{Witten1980}, Creutz~\cite{Creutz1995}, and Smilga~\cite{Smilga1999} on the diagonal Cartan torus. Theorem~\ref{thm:morse_dashen} elevates these results to a complete non-Abelian critical-point classification on $\SU(N)$ and $\SO(N)$, establishing exact all-$N$ Morse indices and nullities, mountain-pass exclusion of critical points below $E_{\mathrm{inv}}$, the closed-form rational Heron barrier~\eqref{eq:heron_barrier}, and the $\SO(N)$ minimal manifold $\RP^{m-1}$.
+\item \emph{Semiclassical spectral gaps and Morse--Bott asymptotics:} Semiclassical spectral-gap and Eyring--Kramers metastability estimates for reversible diffusions go back to Witten~\cite{Witten1982}, Simon~\cite{Simon1983}, Helffer--Sj\"ostrand~\cite{HelfferSjostrand1984}, Cycon--Froese--Kirsch--Simon~\cite{CyconFroeseKirschSimon1987}, Bovier--Eckhoff--Gayrard--Klein~\cite{BovierEckhoffGayrardKlein2004}, Helffer--Klein--Nier~\cite{HelfferKleinNier2004}, and Menz--Schlichting~\cite{MenzSchlichting2014}. Theorem~\ref{thm:dynamical_gap} synthesizes the four-regime BGW spectral-gap structure via self-contained proofs, including a Witten-commutator and IMS argument valid even at degenerate saddles (Regime~I), one-sided spectral-gap and LSI upper bounds in Regimes~II--III (with a zero-$\varepsilon$-loss Lipschitz ramp in Regime~III), and the exact two-sided $\SO(N)$ Goldstone limit $\lim_{\beta\to\infty}\lambda_1 = m/4$ (Regime~IV).
+\item \emph{Integrable matrix factorizations and negative-dimension duality:} The isotropic Toeplitz--Hankel factorizations~\eqref{eq:toep_hankel} are classical identities of Baik and Rains~\cite{BaikRains2001} (recalled and re-derived in Section~\ref{sec:proof_thm5} for completeness), and the $\Og(N) \leftrightarrow \Sp(-2n)$ negative-dimension correspondence is a classical principle due to King~\cite{King1971}, Mkrtchyan~\cite{Mkrtchyan1981}, Cvitanovi\'c--Kennedy~\cite{CvitanovicKennedy1982}, and Forrester~\cite{Forrester2010}. Theorem~\ref{thm:integrability} applies this Jack-hypergeometric mechanism to extract the explicit anisotropic central-moment variance and skewness laws~\eqref{eq:k2_var}--\eqref{eq:k3_skew} alongside the elementary non-asymptotic Schur hook-length bound~\eqref{eq:schur_hook_bound}--\eqref{eq:chi_top_exp}.
+\end{itemize}
+
+\section{Preliminaries: Bi-Invariant Geometry and Ricci Curvature}
+\label{sec:prelim}
+
+Let $G \subset \U(M)$ be a compact Lie group equipped with the bi-invariant Riemannian metric induced by~\eqref{eq:frob_metric}. Left-invariant geodesics through $U \in G$ take the form $\gamma(t) = U e^{t X}$ ($X \in \g$). For $V_A(U) = -\RePart\Tr(A^\dagger U)$, differentiating twice along $\gamma(t)$ yields
+\begin{align}
+\langle \nabla V_A(U), X \rangle_{\g} &= \left.\frac{d}{dt}\right|_{t=0} V_A(U e^{t X}) = -\RePart\Tr(A^\dagger U X), \label{eq:grad_VA}\\
+\Hess_G V_A(U)(X, X) &= \left.\frac{d^2}{dt^2}\right|_{t=0} V_A(U e^{t X}) = -\RePart\Tr(A^\dagger U X^2) = \Tr\!\big(H(U)\, X^\dagger X\big), \label{eq:hess_VA}
+\end{align}
+where $H(U) := \frac{1}{2}(A^\dagger U + U^\dagger A)$ is Hermitian (real symmetric for $G = \SO(N)$ and quaternionic-Hermitian for $G = \Sp(n)$), and in the last step we used $X^\dagger = -X$, so $-X^2 = X^\dagger X \succeq 0$ is Hermitian positive semidefinite.
+
+\begin{proof}[Proof of the Ricci constants~\eqref{eq:ricci_constants}]
+For any compact Lie group with bi-invariant metric $\langle\cdot,\cdot\rangle_{\g}$, the Milnor formula~\cite{Milnor1976} gives $\Ric_G(X, X) = \frac{1}{4}\sum_{a=1}^{d_G} \|[X, e_a]\|_{\g}^2 = -\frac{1}{4} B_{\g}(X, X)$, where $\{e_a\}$ is any orthonormal basis of $\g$ and $B_{\g}(X, Y) = \Tr(\ad_X \ad_Y)$ is the Killing form. Using the standard Killing forms of the classical compact Lie algebras in their defining representations~\cite{Helgason1978}:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item On $\su(N)$ ($N \ge 2$): $B_{\su(N)}(X, Y) = 2N\Tr(XY) = -2N\langle X, Y\rangle_{\g}$, so $\Ric_{\SU(N)} = \frac{2N}{4} I = \frac{N}{2} I$.
+\item On $\so(N)$ ($N \ge 3$): $B_{\so(N)}(X, Y) = (N-2)\Tr(XY) = -(N-2)\langle X, Y\rangle_{\g}$, so $\Ric_{\SO(N)} = \frac{N-2}{4} I$.
+\item On $\spalg(n) \subset \ufrak(2n)$ ($n \ge 1$): $B_{\spalg(n)}(X, Y) = 2(n+1)\Tr(XY) = -2(n+1)\langle X, Y\rangle_{\g}$, so $\Ric_{\Sp(n)} = \frac{2(n+1)}{4} I = \frac{n+1}{2} I$.
+\end{itemize}
+On $\ufrak(N) = \ufrak(1) \oplus \su(N)$, the central direction $i I_N$ commutes with all of $\ufrak(N)$ and thus has zero Ricci curvature, while $\su(N)$ retains $\frac{N}{2} I$. Every rational value in~\eqref{eq:ricci_constants} is independently re-certified directly from explicit orthogonal matrix bases without square roots in Layer~1 (\texttt{src/verify\_zero\_float.py}). Note the exact low-rank consistency $\rho_{\SU(2)} = 1 = \rho_{\Sp(1)}$ under $\SU(2) \cong \Sp(1)$ and $\rho_{\SU(4)} = 2 = 2\rho_{\SO(6)}$ under the double cover $\SU(4) \to \SO(\Lambda^2 \C^4) \cong \SO(6)$: the induced representation maps $X = \frac{i}{\sqrt{2}}\diag(1,-1,0,0) \in \su(4)$ (with $\|X\|_{\su(4)}^2 = 1$) to $Y \in \so(6)$ with eigenvalues $(\pm i/\sqrt{2}, \pm i/\sqrt{2}, 0, 0)$ on $\Lambda^2\C^4$, so $\|Y\|_{\so(6)}^2 = 2\|X\|_{\su(4)}^2$, scaling the metric by $2$ and halving Ricci curvature.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:be_duality}: Off-Diagonal Elimination and Horn--Dashen Duality}
+\label{sec:proof_thm1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:be_duality}(a)]
+Fix $U \in G$ and let $H = H(U)$ have sorted eigenvalues $h_1 \le \dots \le h_M$. For any $X \in \g$ with $\|X\|_{\g}^2 = \Tr(X^\dagger X) = 1$, the matrix $P := X^\dagger X$ is Hermitian positive semidefinite with $\Tr(P) = 1$. Let $p_1 \ge p_2 \ge \dots \ge p_M \ge 0$ be the eigenvalues of $P$ in non-increasing order. By von Neumann's trace inequality~\cite{vonNeumann1937} (see also~\cite{Bhatia1997}),
+\begin{equation}
+\label{eq:vn_lower}
+\Hess_G V_A(U)(X, X) = \Tr(H P) \ge \sum_{k=1}^M h_k p_k.
+\end{equation}
+We now evaluate the minimum of the right-hand side over the spectral constraints imposed by each Lie algebra $\g$:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{$G = \U(N)$:} Here $p_k \ge 0$ with $\sum_{k=1}^N p_k = 1$, so $\sum h_k p_k \ge h_1$. Equality is attained by $X = i v_1 v_1^\dagger \in \ufrak(N)$ where $H v_1 = h_1 v_1$.
+\item \emph{$G = \Sp(n)$:} Both $H$ and $P = X^\dagger X$ are quaternionic-Hermitian ($M = 2n$), so their eigenvalues come in Kramers pairs $(h_1,h_1,\dots,h_n,h_n)$ and $(p_1,p_1,\dots,p_n,p_n)$ with $2\sum_{k=1}^n p_k = 1$. Thus $\Tr(HP) \ge 2\sum_{k=1}^n h_k p_k \ge h_1$. Equality is attained on the unit quaternionic Cartan element $X = \frac{1}{\sqrt{2}}(i v_1 v_1^\dagger - i (J\bar{v}_1)(J\bar{v}_1)^\dagger) \in \spalg(n)$ supported on the lowest Kramers eigenspace of $H$.
+\item \emph{$G = \SO(N)$:} Every skew-symmetric real matrix $X \in \so(N)$ has purely imaginary eigenvalues in conjugate pairs $\pm i \sigma_k$ (plus a single $0$ if $N$ is odd), so the eigenvalues of $P = -X^2 = X^T X$ come in exact pairs $(\sigma_1^2, \sigma_1^2, \dots, \sigma_{\lfloor N/2\rfloor}^2, \sigma_{\lfloor N/2\rfloor}^2)$ (plus $0$ if $N$ is odd) satisfying $2\sum_k \sigma_k^2 = 1$. Inequality~\eqref{eq:vn_lower} therefore gives
+\[
+\Tr(H P) \ge \sum_{k=1}^{\lfloor N/2\rfloor} (h_{2k-1} + h_{2k}) \sigma_k^2 \ge \frac{h_1 + h_2}{2}\left(2\sum_k \sigma_k^2\right) = \frac{h_1 + h_2}{2}.
+\]
+Equality is attained by $X = \frac{1}{\sqrt{2}}(v_1 v_2^T - v_2 v_1^T) \in \so(N)$, where $v_1, v_2$ are orthonormal real eigenvectors of $H$ for $h_1, h_2$.
+\item \emph{$G = \SU(N)$:} Write $X = i K$ with $K \in i\su(N)$ Hermitian, $\Tr(K) = 0$, and $\Tr(K^2) = 1$. Let $\kappa_1, \dots, \kappa_N \in \R$ be the eigenvalues of $K$ ordered so that $\kappa_1^2 \ge \kappa_2^2 \ge \dots \ge \kappa_N^2$. Then $p_k = \kappa_k^2$, while $\sum_{k=1}^N \kappa_k = \Tr(K) = 0$ and $\sum_{k=1}^N \kappa_k^2 = \Tr(K^2) = 1$. Applying~\eqref{eq:vn_lower} gives
+\[
+\Tr(H K^2) \ge \sum_{k=1}^N h_k \kappa_k^2 \ge \min_{\substack{\sum x_k = 0 \\ \sum x_k^2 = 1}} \sum_{k=1}^N h_k x_k^2 = \mu_{\min}(h_1, \dots, h_N).
+\]
+Conversely, choosing $K = \sum_{k=1}^N x_k^* v_k v_k^\dagger \in i\su(N)$ diagonal in an eigenbasis $\{v_k\}$ of $H$, where $x^*$ attains $\mu_{\min}(h)$, achieves equality.
+\end{itemize}
+This completes the proof of part~(a).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:be_duality}(b)]
+For $\U(N)$ and $\Sp(n)$, since $\|H(U)\|_{\mathrm{op}} \le \|A^\dagger U\|_{\mathrm{op}} = a_1$, we have $h_1 \ge -a_1$, attained at $U = -I_M \in G$. For $\SO(N)$ with $N \ge 3$ and $A = \diag(a_1,\dots,a_{N-1},\sigma a_N)$, Ky Fan's inequality~\cite{KyFan1951,Bhatia1997} applied to the real symmetric matrix $H(O) = \frac{1}{2}(A^T O + O^T A)$ gives
+\[
+-(h_1 + h_2) \le \sigma_1(H(O)) + \sigma_2(H(O)) \le \sigma_1(A^T O) + \sigma_2(A^T O) = a_1 + a_2,
+\]
+so $\frac{1}{2}(h_1 + h_2) \ge -\frac{1}{2}(a_1 + a_2)$. Because $N \ge 3$, the diagonal matrix $O = \diag(-1,-1,1,\dots,1)$ lies in $\SO(N)$ ($\det O = +1$) and satisfies $H(O) = \diag(-a_1,-a_2,a_3,\dots,\sigma a_N)$, whose two smallest eigenvalues are $-a_1, -a_2$ for both $\sigma = +1$ and $\sigma = -1$, attaining $-\frac{1}{2}(a_1 + a_2)$. For $N = 2$, $O = \begin{pmatrix}\cos\phi & -\sin\phi \\ \sin\phi & \cos\phi\end{pmatrix} \in \SO(2)$ gives $\frac{1}{2}(h_1 + h_2) = \frac{1}{2}\Tr(A^T O) = \frac{1}{2}(a_1 + \sigma a_2)\cos\phi$, whose minimum is $-\frac{1}{2}|a_1 + \sigma a_2|$.
+\end{proof}
+
+To prove part~(c), we first isolate two short structural lemmas on the Dashen functional $M_N(w; \alpha)$.
+
+\begin{lemma}[At-Most-One Negative Cosine Lemma]
+\label{lem:one_neg_cos}
+Let $w_1 \ge w_2 \ge \dots \ge w_N \ge 0$ and $\alpha \in (-\pi, \pi]$. There exists a maximizer $\psi^* = (\psi_1^*, \dots, \psi_N^*)$ of $M_N(w; \alpha)$ in~\eqref{eq:dashen_functional} such that $\cos\psi_1^* \ge \cos\psi_2^* \ge \dots \ge \cos\psi_N^*$ and $\cos\psi_k^* \ge 0$ for all $k = 1, \dots, N-1$.
+\end{lemma}
+
+\begin{proof}
+By compactness of the $(N-1)$-torus $\{\sum \psi_k \equiv \alpha\}$, a maximizer $\psi^*$ exists. By the rearrangement inequality, permuting $\psi^*$ so that $\cos\psi_1^* \ge \dots \ge \cos\psi_N^*$ preserves $\sum \psi_k^* \pmod{2\pi}$ and cannot decrease $\sum w_k \cos\psi_k^*$. Suppose for contradiction that two distinct indices $i < j$ satisfy $\cos\psi_i^* < 0$ and $\cos\psi_j^* < 0$. Shifting $\psi_i^* \mapsto \psi_i^* - \pi$ and $\psi_j^* \mapsto \psi_j^* + \pi$ preserves $\sum_{k=1}^N \psi_k^* \pmod{2\pi}$ while flipping both $\cos\psi_i^*$ and $\cos\psi_j^*$ to strictly positive values $-\cos\psi_i^* > 0$ and $-\cos\psi_j^* > 0$. If $w_i > 0$ or $w_j > 0$ this strictly increases $\sum w_k \cos\psi_k^*$, a contradiction; if $w_i = w_j = 0$, the shift yields an equally optimal maximizer with strictly fewer negative cosines. Repeating eliminates all pairs of negative cosines, leaving at most $\cos\psi_N^* < 0$.
+\end{proof}
+
+\begin{lemma}[Exact $\SU(N)$ Trace-Maximum Formula]
+\label{lem:sun_trace_max}
+For any $B \in M_N(\C)$ with singular values $s_1 \ge \dots \ge s_N \ge 0$ and $\det B = e^{i\gamma}\prod_{k=1}^N s_k$ (with $\gamma \in (-\pi, \pi]$ when $s_N > 0$, and arbitrary $\gamma$ when $s_N = 0$),
+\[
+\max_{U \in \SU(N)} \RePart\Tr(B U) = M_N(s_1, \dots, s_N;\, -\gamma \bmod 2\pi).
+\]
+\end{lemma}
+
+\begin{proof}
+Write the singular value decomposition $B = V_1 \Sigma V_2^\dagger$ with $V_1, V_2 \in \U(N)$, $\Sigma = \diag(s_1,\allowbreak \dots,\allowbreak s_N)$, and $\det(V_1 V_2^\dagger) = e^{i\gamma}$. Setting $\tilde{U} := V_2^\dagger U V_1 \in \U(N)$, the condition $U \in \SU(N)$ is equivalent to $\det\tilde{U} = \det(V_2^\dagger V_1) = \det(V_1 V_2^\dagger) = e^{i\gamma}$. At any global maximizer $\tilde{U}_*$ of $\RePart\Tr(\Sigma \tilde{U})$ on $\{\det \tilde{U} = e^{i\gamma}\}$, first-order stationarity on $\su(N)$ gives $\Sigma \tilde{U}_* - \tilde{U}_*^\dagger \Sigma = 2i\lambda I_N$ ($\lambda \in \R$), so $\Sigma \tilde{U}_*$ is normal and commutes with $\Sigma^2$. Hence $\tilde{U}_*$ preserves every eigenspace of $\Sigma$, where we may diagonalize the unitary block without altering $\det\tilde{U}_*$ or $\Tr(\Sigma \tilde{U}_*)$. Thus the maximum is attained on diagonal $\tilde{U} = \diag(e^{i\psi_1},\dots,e^{i\psi_N})$ with $\sum \psi_k \equiv \gamma \pmod{2\pi}$, yielding $M_N(s_1,\dots,s_N;\,\gamma \bmod 2\pi) = M_N(s_1,\dots,s_N;\,-\gamma \bmod 2\pi)$ by $\psi \mapsto -\psi$. When $s_N = 0$, the free phase $\psi_N$ absorbs any $\gamma$, giving $\sum_{k=1}^{N-1} s_k = M_N(s; -\gamma)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:be_duality}(c)]
+Write $A = e^{i\theta/N} D$ with $D = \diag(a_1, \dots, a_N) \succeq 0$. By~\eqref{eq:hess_VA}, swapping the order of the two infima gives
+\begin{equation}
+\label{eq:minimax_swap}
+-\Lambda_{\min}(\SU(N), A; \theta)
+= \sup_{\substack{K \in i\su(N) \\ \Tr(K^2) = 1}} \max_{U \in \SU(N)} \RePart\Tr\!\big((-K^2 A^\dagger) U\big).
+\end{equation}
+For any fixed $K \in i\su(N)$ with $\Tr(K^2) = 1$, set $P := K^2 \succeq 0$, let $x_1, \dots, x_N \in \R$ be the eigenvalues of $K$ ordered so that $x_1^2 \ge x_2^2 \ge \dots \ge x_N^2$ (note that $\sum x_k = 0$ and $\sum x_k^2 = 1$), and set $B := -P A^\dagger = -e^{-i\theta/N} P D$. Let $s_1 \ge \dots \ge s_N \ge 0$ be the singular values of $B$, which equal those of $P D$.
+
+Because $P \succeq 0$ and $D \succeq 0$, we have $\det(PD) = \det(P)\det(D) \ge 0$, so when $s_N > 0$, $\det B = (-1)^N e^{-i\theta} \det(PD)$ has argument $\gamma \equiv N\pi - \theta \pmod{2\pi}$. Notice that $M_N(s; -\gamma) = M_N(s; \gamma)$ by $\psi \mapsto -\psi$. By Lemma~\ref{lem:sun_trace_max},
+\[
+\max_{U \in \SU(N)} \RePart\Tr(B U) = M_N(s_1, \dots, s_N;\, \alpha), \qquad \alpha := (N\pi - \theta) \bmod 2\pi.
+\]
+Let $\psi^*$ be a maximizer of $M_N(s; \alpha)$ satisfying Lemma~\ref{lem:one_neg_cos}, and write $c_k := \cos\psi_k^*$, so that $c_1 \ge c_2 \ge \dots \ge c_{N-1} \ge 0$ and $c_{N-1} \ge c_N$. Set $w_k := a_k x_k^2$ (note that $s_k(P) = x_k^2$ and $s_k(D) = a_k$ are both sorted non-increasingly). By Horn's weak multiplicative majorization theorem~\cite{Horn1950,Bhatia1997}, for every $m \in \{1, \dots, N\}$,
+\begin{equation}
+\label{eq:horn_weak}
+\sum_{k=1}^m s_k(P D) \le \sum_{k=1}^m s_k(P) s_k(D) = \sum_{k=1}^m w_k.
+\end{equation}
+We split into two cases according to the sign of $c_N$:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Case 1: $c_N \ge 0$.} Then $c_1 \ge \dots \ge c_N \ge 0$, so Abel summation applied to~\eqref{eq:horn_weak} gives
+\[
+M_N(s;\alpha) = \sum_{k=1}^N c_k s_k = \sum_{m=1}^{N-1} (c_m - c_{m+1})\sum_{k=1}^m s_k + c_N \sum_{k=1}^N s_k
+\le \sum_{k=1}^N c_k w_k \le M_N(w;\alpha).
+\]
+\item \emph{Case 2: $c_N < 0$.} Then $c_1 \ge \dots \ge c_{N-1} \ge 0 > c_N$. Applying Abel summation to~\eqref{eq:horn_weak} for $m = 1, \dots, N-1$ controls the $N-1$ non-negative terms:
+\[
+\sum_{k=1}^{N-1} c_k s_k = \sum_{m=1}^{N-2} (c_m - c_{m+1})\sum_{k=1}^m s_k + c_{N-1}\sum_{k=1}^{N-1} s_k \le \sum_{k=1}^{N-1} c_k w_k.
+\]
+For the single negative weight $c_N < 0$, the elementary reverse minimum-singular-value inequality $s_N(PD) = \sigma_{\min}(PD) \ge \sigma_{\min}(P)\sigma_{\min}(D) = x_N^2 a_N = w_N$ (which holds trivially also when $w_N = 0$) reverses direction upon multiplication by $c_N < 0$:
+\[
+c_N s_N(PD) \le c_N w_N.
+\]
+Adding the two inequalities yields $M_N(s;\alpha) \le \sum_{k=1}^N c_k w_k \le M_N(w;\alpha)$.
+\end{itemize}
+Therefore $-\Lambda_{\min}(\SU(N), A; \theta) \le \max_{\sum x_k = 0,\, \|x\|=1} M_N(a\odot x^2; \alpha)$. Conversely, every diagonal $K = \diag(x_1,\dots,x_N) \in i\su(N)$ and diagonal $U = -\diag(e^{i(\psi_1 + \theta/N)}, \dots, e^{i(\psi_N + \theta/N)}) \in \SU(N)$ (with $\sum \psi_k \equiv \alpha$) achieves $\sum_{k=1}^N a_k x_k^2 \cos\psi_k$, proving exact equality in~\eqref{eq:horn_dashen}.
+
+Finally, when $\alpha \equiv 0 \pmod{2\pi}$, $M_N(a\odot x^2; 0) = \sum_{k=1}^N a_k x_k^2$, whose maximum over $\sum x_k = 0, \sum x_k^2 = 1$ is $\mu_{\max}(a_1,\dots,a_N)$. Testing $x = (\sqrt{(N-1)/N}, -\frac{1}{\sqrt{N(N-1)}}, \dots)$ gives $\mu_{\max}(a) \ge \frac{N-1}{N} a_1$, while $\sum a_k x_k^2 \le a_1$ with strict inequality whenever $a_1 > a_2$ (since $\sum x_k = 0$ forbids $x_1^2 = 1$).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:cp_dichotomy}: The \texorpdfstring{$N \le 3$ vs.\ $N \ge 4$}{N <= 3 vs. N >= 4} Curvature Dichotomy}
+\label{sec:proof_thm2}
+
+\subsection{Part (a): Unconditional CP-Invariance for \texorpdfstring{$\SU(2)$ and $\SU(3)$}{SU(2) and SU(3)} via Exact Integer SOS}
+
+For $N = 2$ ($\theta = \pi$), $\sum x_k = 0$ and $\sum x_k^2 = 1$ force $x_1^2 = x_2^2 = \frac{1}{2}$, so $M_2(\frac{a_1}{2}, \frac{a_2}{2}; \pi) = \max_{\psi_1+\psi_2=\pi} \frac{1}{2}(a_1\cos\psi_1 + a_2\cos\psi_2) = \frac{1}{2}(a_1 - a_2)$.
+
+Now let $N = 3$ and $\theta = 0$ (so $\alpha = \pi$). By Theorem~\ref{thm:be_duality}(c), exchanging the two maxima in~\eqref{eq:horn_dashen} gives
+\[
+-\Lambda_{\min}(\SU(3), A; 0)
+= \max_{\psi_1 + \psi_2 + \psi_3 = \pi} \mu_{\max}(a_1\cos\psi_1,\, a_2\cos\psi_2,\, a_3\cos\psi_3).
+\]
+Let $\mu_* := \mu_{\max}(a_1, a_2, -a_3)$, which is the larger root of the quadratic secular polynomial
+\[
+P(\mu; d_1, d_2, d_3) := 3\mu^2 - 2(d_1+d_2+d_3)\mu + (d_1 d_2 + d_2 d_3 + d_3 d_1)
+= \sum_{1 \le i < j \le 3} (\mu - d_i)(\mu - d_j)
+\]
+evaluated at $(d_1,d_2,d_3) = (a_1, a_2, -a_3)$, yielding~\eqref{eq:su3_exact_floor} directly by the quadratic formula. Because $P(\mu; d)$ is a convex parabola in $\mu$ with minimum at $\mu = \frac{1}{3}(d_1 + d_2 + d_3)$, its larger root satisfies $\mu_{\max}(d) \le \mu_*$ if and only if the two simultaneous inequalities
+\begin{equation}
+\label{eq:two_su3_ineqs}
+3\mu_* - (d_1 + d_2 + d_3) \ge 0 \qquad \text{and} \qquad P(\mu_*; d_1, d_2, d_3) \ge 0
+\end{equation}
+hold for all $d_k = a_k \cos\psi_k$ with $\psi_1 + \psi_2 + \psi_3 = \pi$.
+
+\begin{proof}[Proof of~\eqref{eq:two_su3_ineqs}]
+By continuity in $a_3 \ge 0$, it suffices to treat $a_1 \ge a_2 \ge a_3 > 0$. Since $P(a_2; a_1, a_2, -a_3) = (a_2 - a_1)(a_2 + a_3) \le 0$ and $P(a_1; a_1, a_2, -a_3) = (a_1 - a_2)(a_1 + a_3) \ge 0$, we have $\mu_* \in [a_2, a_1]$. Introduce the non-negative coordinates
+\[
+z := a_3 > 0, \qquad y := a_2 - a_3 \ge 0, \qquad x := \mu_* - a_2 \ge 0, \qquad D := 2x + y + 2z > 0.
+\]
+Solving the secular identity $P(\mu_*; a_1, a_2, -a_3) = 0$ linearly for $a_1$ eliminates all square roots:
+\begin{equation}
+\label{eq:su3_rat_param}
+a_1 = \mu_* + \frac{(\mu_* - a_2)(\mu_* + a_3)}{2\mu_* - a_2 + a_3} = \mu_* + \frac{x(2z + y + x)}{D},
+\end{equation}
+which automatically satisfies $a_1 \ge \mu_* \ge a_2 \ge a_3 > 0$, as verified in Lean~4 by \texttt{su3\_\allowbreak secular\_\allowbreak parametrization}.
+
+Now parameterize $\psi_1, \psi_2 \in (-\pi, \pi)$ by half-angle tangents $t_1 = \tan(\psi_1/2)$, $t_2 = \tan(\psi_2/2) \in \R$, with $q_j := 1 + t_j^2 > 0$, $\cos\psi_j = (1-t_j^2)/q_j$, $\sin\psi_j = 2t_j/q_j$, and $\cos\psi_3 = -\cos(\psi_1+\psi_2) = (4t_1 t_2 - (1-t_1^2)(1-t_2^2))/(q_1 q_2)$. Clearing the strictly positive denominators $D q_1 q_2$ and $D (q_1 q_2)^2$, the two inequalities~\eqref{eq:two_su3_ineqs} become $S_{\mathrm{num}}(x,y,z,t_1,t_2) \ge 0$ and $P_{\mathrm{num}}(x,y,z,t_1,t_2) \ge 0$. Direct polynomial expansion establishes the exact integer sum-of-squares identities:
+\begin{align}
+S_{\mathrm{num}} &= 2z D(t_1 - t_2)^2 + S_{\mathrm{rem}}(x,y,z,t_1,t_2), \label{eq:su3_trace_sos}\\
+P_{\mathrm{num}} &= 2x(x t_1 - z t_2)^2 + 2z C_{31}(t_1 - t_1^2 t_2)^2 + 2x(z t_2 - x t_1 t_2^2)^2 \nonumber\\
+&\quad + 4x z^2(t_2 - 2 t_1 t_2^2)^2 + 2z C_{13r}(t_2 - t_1 t_2^2)^2 + 2z C_{33}(t_1 t_2 - t_1^2 t_2^2)^2 + P_{\mathrm{rem}}(x,y,z,t_1,t_2), \label{eq:su3_sec_sos}
+\end{align}
+where
+\begin{align*}
+C_{31} &= 7x^2 + 8xy + 12xz + 2y^2 + 6yz + 4z^2 \ge 0,\\
+C_{13r} &= 4xy + 2y^2 + 6yz + 4z^2 \ge 0,\\
+C_{33} &= 7x^2 + 12xy + 16xz + 4y^2 + 12yz + 8z^2 \ge 0,
+\end{align*}
+and where $S_{\mathrm{rem}}$ is a sum of $22$ monomials with strictly positive integer coefficients ($\min = 1$) and even degrees in $(t_1, t_2)$, while $P_{\mathrm{rem}}$ is a sum of $70$ monomials with strictly positive integer coefficients ($\min = 2$) and even degrees in $(t_1, t_2)$. Since $x,y,z \ge 0$, every term in~\eqref{eq:su3_trace_sos}--\eqref{eq:su3_sec_sos} is non-negative for all $(t_1, t_2) \in \R^2$. Finally, the boundary cases $\psi_1 = \pi$ ($c_1 = -1$, $c_3 = c_2$) and $\psi_2 = \pi$ ($c_2 = -1$, $c_3 = c_1$) follow both by continuity of $P$ and directly from exact expanded positive-coefficient polynomials (certified in Lean~4 as \texttt{su3\_boundary\_psi1\_pi\_nonneg} and \texttt{su3\_boundary\_psi2\_pi\_nonneg}). Both~\eqref{eq:su3_trace_sos} and~\eqref{eq:su3_sec_sos} are formally machine-checked as polynomial identities over $\Z$ (extending automatically to $\R$) in pure-\texttt{Init} Lean~4.36.0 (\texttt{su3\_trace\_nonneg}, \texttt{su3\_secular\_nonneg}), while the half-angle trigonometric substitution and denominator-clearing reduction above are proved by hand.
+\end{proof}
+
+\subsection{Part (b): CP-Breaking for Every \texorpdfstring{$N \ge 4$}{N >= 4} and Exact CP-Invariant Floor}
+
+We first establish exact optimality of $v_{\mathrm{flip}}(r)$ over all (including non-diagonal) CP-invariant matrices.
+
+\begin{lemma}[Exact CP-Invariant Optimality over $\Og^-(N)$]
+\label{lem:cp_inv_opt}
+Let $N \ge 4$ and $A_r = e^{i\theta_{\mathrm{frust}}/N} D_r$ with $D_r = \diag(r, 1, \dots, 1)$ ($r \ge 1$) in the frustrated sector $N\pi - \theta_{\mathrm{frust}} \equiv \pi \pmod{2\pi}$. Then for every CP-invariant $U \in \SU(N)$ (meaning $\tilde{U} := -e^{-i\theta_{\mathrm{frust}}/N} U \in \Og^-(N)$),
+\[
+\lambda_{\min}\!\big(\Hess_{\SU(N)} V_{A_r}(U)\big) \ge -v_{\mathrm{flip}}(r),
+\]
+with equality attained at $\tilde{U} = \diag(1, \dots, 1, -1) \in \Og^-(N)$.
+\end{lemma}
+
+\begin{proof}
+For any $\tilde{U} \in \Og^-(N)$, set $\tilde{H} := -H(U) = \frac{1}{2}(D_r \tilde{U} + \tilde{U}^T D_r)$, a real symmetric matrix with sorted eigenvalues $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_N$. By Theorem~\ref{thm:be_duality}(a), $\lambda_{\min}(\Hess_{\SU(N)} V_{A_r}(U)) = -\mu_{\max}(\lambda_1, \dots, \lambda_N)$. We bound the eigenvalues of $\tilde{H}$ directly:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item $\lambda_1 \le \|D_r \tilde{U}\|_{\mathrm{op}} = r$.
+\item On the $(N-1)$-dimensional subspace $e_1^\perp$, $D_r|_{e_1^\perp} = I$, so every unit vector $z \in e_1^\perp$ satisfies $\langle z, \tilde{H} z \rangle = \langle z, \tilde{U} z \rangle \le 1$. By the Courant--Fischer min-max principle, $\lambda_2 \le \max_{z \in e_1^\perp, \|z\|=1} \langle z, \tilde{H} z \rangle \le 1$, hence $\lambda_k \le 1$ for all $k = 2, \dots, N-1$.
+\item Since $\det \tilde{U} = -1$, $\tilde{U}$ admits a real unit $(-1)$-eigenvector $v \in S^{N-1}$ ($\tilde{U} v = \tilde{U}^T v = -v$), so $\lambda_N \le \langle v, \tilde{H} v \rangle = -\langle v, D_r v \rangle = -(1 + (r-1)v_1^2) \le -1$.
+\end{enumerate}
+Because $\mu_{\max}(\lambda)$ is componentwise non-decreasing in $(\lambda_1, \dots, \lambda_N)$ by~\eqref{eq:secular_def}, we conclude
+\[
+\mu_{\max}(\lambda_1, \dots, \lambda_N) \le \mu_{\max}(r, 1, \dots, 1, -1) = v_{\mathrm{flip}}(r),
+\]
+with equality at $\tilde{U} = \diag(1, \dots, 1, -1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cp_dichotomy}(b)]
+Part~(i) is Lemma~\ref{lem:cp_inv_opt}. For part~(ii), fix $N \ge 4$ and $A_r = e^{i\theta_{\mathrm{frust}}/N}\allowbreak\diag(r, 1, \dots, 1)$ ($r \ge 1$) in the frustrated sector $\alpha = \pi$. By~\eqref{eq:secular_def}, the CP-invariant flip value $v_{\mathrm{flip}}(r) = \mu_{\max}(r, 1, \dots, 1,\allowbreak -1)$ is the unique positive root of the quadratic secular equation
+\begin{equation}
+\label{eq:vflip_quad}
+Q_{N,r}(\mu) := N\mu^2 - \big((N-1)r - (N-3)\big)\mu - \big((N-3)r + 1\big) = 0.
+\end{equation}
+For the symmetric CP-broken branch~\eqref{eq:vsym_def}, setting $x = (\sqrt{(N-1)/N}, -\frac{1}{\sqrt{N(N-1)}}, \dots)$ and $\psi = (\alpha, \gamma, \dots, \gamma)$ with $\alpha + (N-1)\gamma = \pi$ gives a feasible trial pair in~\eqref{eq:horn_dashen}, so $-\Lambda_{\min}(\SU(N), A_r; \theta_{\mathrm{frust}}) \ge v_{\mathrm{sym}}(r)$. The stationarity condition $\frac{d}{d\alpha} g(\alpha) = 0$ for $g(\alpha) := \frac{N-1}{N} r \cos\alpha + \frac{1}{N}\cos\frac{\pi-\alpha}{N-1}$ is
+\begin{equation}
+\label{eq:alpha_star}
+r(N-1)^2 \sin\alpha_* = \sin\!\left(\frac{\pi - \alpha_*}{N-1}\right).
+\end{equation}
+Since the left-hand side strictly increases from $0$ to $r(N-1)^2 \sin\frac{\pi}{N-1}$ on $[0, \frac{\pi}{N-1}]$ while the right-hand side strictly decreases from $\sin\frac{\pi}{N-1}$ to $0$,~\eqref{eq:alpha_star} has a unique root $\alpha_*(r) \in (0, \frac{\pi}{N-1})$, satisfying $\sin\alpha_*(r) \le \frac{1}{r(N-1)^2}$ and hence $\cos\alpha_*(r) \ge 1 - \sin^2\alpha_*(r) \ge 1 - \frac{1}{r^2(N-1)^4}$.
+
+\emph{Strict monotonicity of $v_{\mathrm{sym}}(r) - v_{\mathrm{flip}}(r)$.} By the envelope theorem, $v_{\mathrm{sym}}'(r) = \frac{N-1}{N}\cos\alpha_*(r)$, while $v_{\mathrm{flip}}'(r) = x_1(r)^2$ where $x(r) = (x_1, x_2, \dots, x_2, x_N)$ is the unit eigenvector for $v_{\mathrm{flip}}(r)$ in $\mathbf{1}^\perp$. Since $x_1 + (N-2)x_2 + x_N = 0$ and $x_1^2 + (N-2)x_2^2 + x_N^2 = 1$, direct algebraic expansion (\texttt{eigenvector\_excess\_identity} in Lean~4) yields the exact identity
+\begin{equation}
+\label{eq:eig_excess}
+\frac{N-1}{N} - x_1(r)^2 = \frac{N-2}{N}(x_2 - x_N)^2.
+\end{equation}
+From the eigenvector equations $(v_{\mathrm{flip}} - 1) x_2 = (v_{\mathrm{flip}} + 1) x_N = c$ with $v_{\mathrm{flip}}(r) > 1$ for $r > 1$, the entries $x_2$ and $x_N$ share the same sign and satisfy $0 < |x_N| < |x_2|$ and $x_2 - x_N = \frac{2}{v_{\mathrm{flip}} + 1} x_2$. Hence $|x_1| = (N-2)|x_2| + |x_N| \in ((N-2)|x_2|, (N-1)|x_2|)$. Consequently $1 = x_1^2 + (N-2)x_2^2 + x_N^2 < x_1^2 + (N-1)x_2^2 < x_1^2\big(1 + \frac{N-1}{(N-2)^2}\big)$, which for every $N \ge 4$ yields $x_1(r)^2 > \frac{(N-2)^2}{(N-2)^2 + N - 1} \ge \frac{4}{7} > \frac{1}{2}$ and therefore $|x_2| > \frac{|x_1|}{N-1} > \frac{1}{(N-1)\sqrt{2}}$. Combined with $v_{\mathrm{flip}}(r) \le r$,~\eqref{eq:eig_excess} gives
+\[
+\frac{N-1}{N} - v_{\mathrm{flip}}'(r) \ge \frac{N-2}{N} \cdot \frac{4}{(r+1)^2} \cdot \frac{1}{2(N-1)^2} = \frac{2(N-2)}{N(N-1)^2 (r+1)^2}.
+\]
+On the other hand, $\frac{N-1}{N} - v_{\mathrm{sym}}'(r) = \frac{N-1}{N}(1 - \cos\alpha_*(r)) \le \frac{1}{N(N-1)^3 r^2}$. Because $2(N-2)(N-1) \ge 12 > 4 \ge (1 + r^{-1})^2$ for every $N \ge 4$ and every $r \ge 1$ (\texttt{monotonicity\_margin\_N\_ge\_4} in Lean~4), we conclude that
+\[
+v_{\mathrm{sym}}'(r) - v_{\mathrm{flip}}'(r) \ge \frac{2(N-2)(N-1) r^2 - (r+1)^2}{N(N-1)^3 r^2 (r+1)^2} > 0 \qquad (\forall\, r > 1,\; N \ge 4).
+\]
+At the endpoint $r = 1$ (where $v_{\mathrm{flip}}(1) = 1$ is degenerate), differentiating~\eqref{eq:vflip_quad} directly at $(r, \mu) = (1, 1)$ gives $(2N - 2) v_{\mathrm{flip}}'(1^+) = 2N - 4$, so $v_{\mathrm{flip}}'(1^+) = \frac{N-2}{N-1}$ and $\frac{N-1}{N} - v_{\mathrm{flip}}'(1^+) = \frac{1}{N(N-1)} > \frac{1}{N(N-1)^3} \ge \frac{N-1}{N} - v_{\mathrm{sym}}'(1)$, confirming $v_{\mathrm{sym}}'(1) > v_{\mathrm{flip}}'(1^+)$ as well.
+
+\emph{Existence, uniqueness, rational witnesses, and asymptotic law.} At $r = 1$, $v_{\mathrm{flip}}(1) = 1$ while $v_{\mathrm{sym}}(1) < \frac{N-1}{N} + \frac{1}{N} = 1$. As $r \to \infty$, solving~\eqref{eq:vflip_quad} gives $v_{\mathrm{flip}}(r) = \frac{N-1}{N} r + \frac{N-3}{N(N-1)} + O(r^{-1})$, whereas~\eqref{eq:vsym_def} gives $v_{\mathrm{sym}}(r) = \frac{N-1}{N} r + \frac{1}{N}\cos\frac{\pi}{N-1} + O(r^{-1})$. For every $N \ge 4$,
+\[
+\cos\!\left(\frac{\pi}{N-1}\right) > 1 - \frac{\pi^2}{2(N-1)^2} \ge 1 - \frac{2}{N-1} = \frac{N-3}{N-1} \qquad (\text{for } N \ge 6),
+\]
+and directly $\cos(\pi/3) = \frac{1}{2} > \frac{1}{3}$ ($N=4$) and $\cos(\pi/4) = \frac{\sqrt{2}}{2} > \frac{1}{2}$ ($N=5$), whereas $N = 3$ hits exact equality $\cos(\pi/2) = 0 = \frac{3-3}{3-1}$. Thus $v_{\mathrm{sym}}(r) - v_{\mathrm{flip}}(r)$ crosses zero at a unique $r_c^{\mathrm{sym}}(N) > 1$.
+
+For explicit rational upper bounds, evaluating $g(0) = \frac{N-1}{N} r + \frac{1}{N}\cos\frac{\pi}{N-1}$ with rational cosine lower bounds ($\frac{1}{2}, \frac{707}{1000}, \frac{809}{1000}, \frac{866}{1000}$ for $N=4,5,6,7$) produces rational lower bounds $v_{\mathrm{lb}}$ satisfying $Q_{N,r}(v_{\mathrm{lb}}) > 0$ at $(N,r) \in \{(4,7), (5,4), (6,3), (7,3)\}$, verified in Lean~4 as \texttt{cp\_\allowbreak breaking\_\allowbreak witness\_\allowbreak N4\_r7} through \texttt{cp\_\allowbreak breaking\_\allowbreak witness\_\allowbreak N7\_r3}, proving $r_c^{\mathrm{sym}}(4) < 7$, $r_c^{\mathrm{sym}}(5) < 4$, $r_c^{\mathrm{sym}}(6) < 3$, and $r_c^{\mathrm{sym}}(7) < 3$.
+
+Finally, set $\varepsilon := (N-1)^{-1}$ and $r = 1 + c\varepsilon$. Expanding~\eqref{eq:vflip_quad} in $\varepsilon$ gives
+\[
+v_{\mathrm{flip}}(1 + c\varepsilon) = 1 + c\varepsilon - c\varepsilon^2 + \frac{c^2}{2}\varepsilon^4 + O(\varepsilon^5),
+\]
+while $\alpha_* = O(\varepsilon^3)$ implies $\cos\alpha_* = 1 - O(\varepsilon^6)$ and
+\[
+v_{\mathrm{sym}}(1 + c\varepsilon) = \frac{\varepsilon^{-1}(1+c\varepsilon) + \cos(\pi\varepsilon) + O(\varepsilon^6)}{1 + \varepsilon^{-1}}
+= 1 + c\varepsilon - c\varepsilon^2 + \left(c - \frac{\pi^2}{2}\right)\varepsilon^3 - \left(c - \frac{\pi^2}{2}\right)\varepsilon^4 + O(\varepsilon^5).
+\]
+Equating $v_{\mathrm{sym}} - v_{\mathrm{flip}} = 0$ is equivalent to $G(\varepsilon, c) := \varepsilon^{-3}(v_{\mathrm{sym}}(1 + c\varepsilon) - v_{\mathrm{flip}}(1 + c\varepsilon)) = (c - \frac{\pi^2}{2}) - (\frac{c^2}{2} + c - \frac{\pi^2}{2})\varepsilon + O(\varepsilon^2) = 0$. Since both $v_{\mathrm{flip}}(1+c\varepsilon)$ (from the smooth quadratic~\eqref{eq:vflip_quad} with discriminant bounded away from $0$) and $v_{\mathrm{sym}}(1+c\varepsilon)$ (with $\alpha_*(\varepsilon,c) = O(\varepsilon^3)$ real-analytic in $(\varepsilon, c)$ near $(0, \frac{\pi^2}{2})$ by~\eqref{eq:alpha_star}) are smooth in $(\varepsilon, c)$ near $(0, \frac{\pi^2}{2})$ with $G(0, \frac{\pi^2}{2}) = 0$ and $\partial_c G(0, \frac{\pi^2}{2}) = 1 \ne 0$, the implicit function theorem yields a unique smooth branch $c(\varepsilon) = \frac{\pi^2}{2} + \frac{\pi^4}{8}\varepsilon + O(\varepsilon^2)$ uniformly as $\varepsilon \to 0^+$, proving~\eqref{eq:rc_asymp}. Table~\ref{tab:rc_table} displays 55-digit outward-rounded \texttt{mpmath.iv} interval enclosures of $r_c^{\mathrm{sym}}(N)$ alongside~\eqref{eq:rc_asymp}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Certified 55-digit outward-rounded interval enclosures (\texttt{src/hp\_certify.py}) for the symmetric CP-breaking curvature threshold $r_c^{\mathrm{sym}}(N)$ ($N \ge 4$) in the frustrated sector $N\pi-\theta \equiv \pi \pmod{2\pi}$, compared against the exact two-term asymptotic law $r_{\mathrm{asym}}(N) = 1 + \frac{\pi^2}{2(N-1)} + \frac{\pi^4}{8(N-1)^2}$ (Theorem~\ref{thm:cp_dichotomy}(b)).}
+\label{tab:rc_table}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$N$ & Certified $r_c^{\mathrm{sym}}(N)$ (12 digits) & $(N-1)(r_c^{\mathrm{sym}}(N) - 1)$ & $r_{\mathrm{asym}}(N)$ & Relative error in $r_c - 1$ \\
+\midrule
+4   & $6.40825210332$ & $16.22475631$ & $3.99783811$ & $4.46 \times 10^{-1}$ \\
+5   & $3.70173119792$ & $10.80692479$ & $2.99470907$ & $2.62 \times 10^{-1}$ \\
+6   & $2.78375371104$ & $8.91876856$  & $2.47400590$ & $1.74 \times 10^{-1}$ \\
+7   & $2.32496102501$ & $7.94976615$  & $2.16069304$ & $1.24 \times 10^{-1}$ \\
+8   & $2.05128572246$ & $7.35900006$  & $1.95346432$ & $9.30 \times 10^{-2}$ \\
+9   & $1.87013589075$ & $6.96108713$  & $1.80710241$ & $7.24 \times 10^{-2}$ \\
+10  & $1.74165567118$ & $6.67490104$  & $1.69863403$ & $5.80 \times 10^{-2}$ \\
+11  & $1.64592377158$ & $6.45923772$  & $1.61524158$ & $4.75 \times 10^{-2}$ \\
+21  & $1.28068746399$ & $5.61374928$  & $1.27718045$ & $1.25 \times 10^{-2}$ \\
+51  & $1.10378056103$ & $5.18902805$  & $1.10356650$ & $2.06 \times 10^{-3}$ \\
+101 & $1.05059199840$ & $5.05919984$  & $1.05056564$ & $5.21 \times 10^{-4}$ \\
+$\infty$ & $1$ & $\pi^2/2 = 4.93480220$ & $1$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Global optimality and structure of the CP-breaking transition]
+Lemma~\ref{lem:cp_inv_opt} and Theorem~\ref{thm:cp_dichotomy}(b) prove that (i) over all CP-invariant matrices ($\tilde{U} \in \Og^-(N)$) the exact curvature floor is $-v_{\mathrm{flip}}(r)$ and (ii) for every $r > r_c^{\mathrm{sym}}(N)$ the global curvature minimizer breaks CP, so the true CP-breaking threshold obeys $r_c(N) \le r_c^{\mathrm{sym}}(N)$. Note that for $r < r_c^{\mathrm{sym}}(N)$, asymmetric nonnegative-cosine configurations can exceed $v_{\mathrm{sym}}(r)$ while remaining strictly below $v_{\mathrm{flip}}(r)$ (for instance, at $N=4, r=2$ and $\psi = (0, -\frac{\pi}{2}, -\frac{\pi}{2}, 0)$, $\mu_{\max}(2,0,0,1) \approx 1.64039 > v_{\mathrm{sym}}(2) \approx 1.62672$, yet $< v_{\mathrm{flip}}(2) \approx 1.69300$, verified in \texttt{tests/\allowbreak test\_\allowbreak bgw\_\allowbreak adversarial.py}). Across unconstrained global BFGS searches for $N \in \{4,5,6,7,8\}$, the global maximum agrees with $\max(v_{\mathrm{flip}}(r), v_{\mathrm{sym}}(r))$ to $< 10^{-14}$, suggesting a conjectural first-order transition at $r_c(N) = r_c^{\mathrm{sym}}(N)$ (Open Problem~1).
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:morse_dashen}: Abelianization, Morse Theory, and the Dashen Transition}
+\label{sec:proof_thm3}
+
+\begin{proof}[Proof of Theorem~\ref{thm:morse_dashen}(a)]
+By~\eqref{eq:grad_VA}, $U \in G$ is a critical point of $V_A$ iff $\RePart\Tr(A^\dagger U X) = 0$ for all $X \in \g$, which is equivalent to the skew-Hermitian part $\frac{1}{2}(A^\dagger U - U^\dagger A)$ being orthogonal to $\g$ under $\langle\cdot,\cdot\rangle_{\g}$. On $\U(N)$, $\SO(N)$ (for real $A, O$), and $\Sp(n)$ (for quaternionic $A, U$), the skew-Hermitian part already lies in $\g$, forcing $A^\dagger U - U^\dagger A = 0$. On $\SU(N)$, the orthogonal complement of $\su(N)$ in $\ufrak(N)$ is $\R(i I_N)$, forcing $A^\dagger U - U^\dagger A = 2i\lambda I_N$ for some $\lambda \in \R$. In all cases $U^\dagger A = A^\dagger U - 2i\lambda I_N$ commutes with $A^\dagger U$, so $A^\dagger U$ is normal and commutes with $(A^\dagger U)(U^\dagger A) = A^\dagger A$. Thus $A^\dagger U$ preserves every eigenspace of $A^\dagger A$. When $a_1 > \dots > a_N > 0$ are distinct, $A^\dagger U$ and hence $U$ are diagonal, $U = \diag(e^{i\phi_1},\dots,e^{i\phi_N})$ (in the canonical frame where $A = e^{i\theta/N}\diag(a)$), and the stationarity equation $A^\dagger U - U^\dagger A = 2i\lambda I_N$ reads $a_j \sin(\phi_j - \theta/N) = \lambda$, or equivalently $a_j \sin\tilde{\phi}_j = \lambda$ with $\sum \tilde{\phi}_j \equiv -\theta \pmod{2\pi}$ (sign-equivalent to $\theta$ under $\tilde{\phi} \mapsto -\tilde{\phi}$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:morse_dashen}(b)]
+At $\theta = \pi$, write $A = e^{i\pi/N}\diag(a_1,\dots,a_N)$ and introduce the phase-shifted unitary $\tilde{U} := e^{-i\pi/N} U \in \U(N)$, which obeys $\det\tilde{U} = -1$ and $V_A(U) = -\RePart\Tr(\diag(a)\,\tilde{U})$. Under the exact CP involution $\mathcal{C}(U) := e^{2\pi i/N}\overline{U}$ on $\SU(N)$, one has $\det\mathcal{C}(U) = e^{2\pi i}\overline{\det U} = 1$, $\widetilde{\mathcal{C}(U)} = \overline{\tilde{U}}$, and $V_A(\mathcal{C}(U)) = V_A(U)$. On diagonal $\tilde{U} = \diag(e^{i\phi_1},\dots,e^{i\phi_N})$, so $U = e^{i\pi/N}\diag(e^{i\phi_1},\dots,\allowbreak e^{i\phi_N}) \in \SU(N)$ with $\sum \phi_j \equiv \pi \pmod{2\pi}$, we have $V_A(U) = -\sum_{j=1}^N a_j \cos\phi_j$. By part~(a) (and block-diagonalization inside degenerate eigenspaces of $A^\dagger A$), every critical point satisfies $a_j \sin\phi_j = \lambda$ with $\cos\phi_j = s_j\sqrt{1 - \lambda^2/a_j^2}$ ($s_j \in \{\pm 1\}$).
+
+\emph{Spectral-winding barrier separation.} Suppose $U \in \SU(N)$ is such that $\tilde{U} = e^{-i\pi/N} U$ has $-1$ in its spectrum, with unit eigenvector $v \in \C^N$ ($\tilde{U} v = -v$, $\tilde{U}^\dagger v = -v$). Writing $e_j = v_j v + e_j^\perp$ and $\tilde{U} e_j = -v_j v + w_j^\perp$ with $\|e_j^\perp\|^2 = \|w_j^\perp\|^2 = 1 - |v_j|^2$, Cauchy--Schwarz gives
+\begin{equation}
+\label{eq:spec_wind_bound}
+\RePart(\tilde{U}_{jj}) = \RePart\langle e_j, \tilde{U} e_j \rangle = -|v_j|^2 + \RePart\langle e_j^\perp, w_j^\perp \rangle \le 1 - 2|v_j|^2.
+\end{equation}
+Multiplying by $a_j > 0$ and summing (using $\sum |v_j|^2 = 1$ and $a_j \ge a_N$) yields
+\begin{equation}
+\label{eq:two_neg_bound}
+-V_A(U) = \sum_{j=1}^N a_j \RePart(\tilde{U}_{jj}) \le \sum_{j=1}^N a_j - 2\sum_{j=1}^N a_j |v_j|^2 \le \left(\sum_{j=1}^{N-1} a_j\right) - a_N = -E_{\mathrm{inv}},
+\end{equation}
+so $V_A(U) \ge E_{\mathrm{inv}}$. Consequently, the open sublevel set $\Omega := \{U \in \SU(N) : V_A(U) < E_{\mathrm{inv}}\}$ lies strictly inside $\mathcal{U}_- := \{U \in \SU(N) : -1 \notin \operatorname{spec}(\tilde{U})\}$. On $\mathcal{U}_-$, every eigenvalue of $\tilde{U}$ has a unique continuous principal argument $\operatorname{Arg}(\lambda_j(\tilde{U})) \in (-\pi, \pi)$, so the principal spectral winding $W(U) := \frac{1}{\pi}\sum_{j=1}^N \operatorname{Arg}(\lambda_j(\tilde{U}))$ is continuous and takes values in the odd integers $2\Z + 1$ (since $\det\tilde{U} = -1$). Hence $W$ is locally constant on $\Omega$ and obeys $W(\mathcal{C}(U)) = -W(U)$, splitting $\Omega$ into the strictly disjoint $\mathcal{C}$-conjugate open sets $\Omega_+ := \{U \in \Omega : W(U) \ge +1\}$ and $\Omega_- := \{U \in \Omega : W(U) \le -1\} = \mathcal{C}(\Omega_+)$.
+
+\emph{Classification of global minima.} At any global minimizer $U$ of $V_A$ on $\SU(N)$, Lemma~\ref{lem:one_neg_cos} and the rearrangement inequality ensure that (up to block-diagonalization in degenerate eigenspaces) $\tilde{U} = \diag(e^{i\phi_1},\dots,e^{i\phi_N})$ has at most one negative cosine, which sits at index $N$ (since $a_N$ is smallest), with $a_j\sin\phi_j = \lambda$. Moreover, any global minimizer with $\lambda > 0$ must have winding $W(U) = +1$: if all $\phi_j \in [0, \pi/2]$ summed to $(2k+1)\pi$ with $k \ge 1$, rescaling $\phi_j \mapsto \phi_j/(2k+1)$ would keep $\sum \phi_j = \pi$ while strictly increasing $\sum a_j\cos\phi_j$; similarly, if $\phi_N = \pi - \theta_N \in (\pi/2, \pi)$ and $\sum_{j<N}\theta_j = \theta_N + 2\pi k$ ($k \ge 1$), flipping $\phi_N$ to $\theta_N$ and scaling all $N$ positive angles down to sum to $\pi$ strictly increases every cosine. By $\mathcal{C}$-symmetry ($\lambda \mapsto -\lambda$), it suffices to solve for $\lambda \in (0, a_N]$ with $W(U) = +1$, letting $\theta_j(\lambda) := \arcsin(\lambda/a_j) \in (0, \pi/2]$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item \emph{Branch~1 (all cosines $\ge 0$):} $F_1(\lambda) := \sum_{j=1}^N \theta_j(\lambda) = \pi$. Since $F_1$ is strictly increasing and convex on $(0, a_N]$ with $F_1(0) = 0$ and $F_1(a_N) = \frac{\pi}{2} + \sum_{j=1}^{N-1}\theta_j(a_N)$, a solution exists iff $\sum_{j=1}^{N-1}\theta_j(a_N) \ge \frac{\pi}{2}$, in which case it is unique.
+\item \emph{Branch~2 ($\cos\phi_N < 0$, all others $> 0$):} $\phi_N = \pi - \theta_N(\lambda)$, so $F_2(\lambda) := \sum_{j=1}^{N-1}\theta_j(\lambda) - \theta_N(\lambda) = 0$. Note that $F_2(0) = 0$, $F_2'(0) = \Delta_H(A)$, and $F_2(a_N) = \sum_{j=1}^{N-1}\theta_j(a_N) - \frac{\pi}{2}$. Dividing $F_2'(\lambda) = \sum_{j=1}^{N-1}(a_j^2 - \lambda^2)^{-1/2} - (a_N^2 - \lambda^2)^{-1/2}$ by the positive factor $(a_N^2 - \lambda^2)^{-1/2}$ yields
+\[
+\frac{F_2'(\lambda)}{(a_N^2 - \lambda^2)^{-1/2}} = \sum_{j=1}^{N-1} \sqrt{\frac{a_N^2 - \lambda^2}{a_j^2 - \lambda^2}} - 1.
+\]
+For every $j < N$ with $a_j > a_N$, the ratio $\frac{a_N^2 - \lambda^2}{a_j^2 - \lambda^2}$ is strictly decreasing in $\lambda \in (0, a_N)$ (while if $a_{N-1} = a_N$ with $N \ge 3$, then $\sum_{j<N}\theta_j(a_N) > \frac{\pi}{2}$ places the unique solution on Branch~1 and $F_2(\lambda) > 0$ on $(0, a_N)$). Therefore, whenever $a_{N-1} > a_N$, $F_2'(\lambda)/(a_N^2 - \lambda^2)^{-1/2}$ is strictly decreasing from $a_N \Delta_H(A)$ to $-1$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item If $\Delta_H(A) \le 0$, then $F_2'(\lambda) < 0$ on $(0, a_N)$, so $F_2(\lambda) < 0$ on $(0, a_N]$ and neither Branch~2 nor Branch~1 (since $F_1(a_N) = F_2(a_N) + \pi < \pi$ when $N \ge 3$; indeed by convexity of $\arcsin$, $\sum_{j<N}\theta_j(a_N) \le \frac{\pi}{2}\sum_{j<N}\frac{a_N}{a_j} = \frac{\pi}{2}(1 + a_N\Delta_H(A)) \le \frac{\pi}{2}$, which also rules out all higher-winding solutions $|W| \ge 3$ and any single-negative-cosine solution at $p < N$ since $\theta_p \le \theta_N$) has a solution. (In the degenerate case $N = 2$ with $a_1 = a_2$, one has $A = i a_1 I_2$ and $V_A(U) = -a_1 \ImPart\Tr(U) \equiv 0$ identically on all of $\SU(2) \cong S^3$ because $\Tr(U) \in \R$ on $\SU(2)$.) Otherwise $U_{\mathrm{inv}}$ is the unique global minimum.
+\item If $\Delta_H(A) > 0$ ($N \ge 3$), then $F_2$ rises from $0$ to a unique maximum and then strictly decreases to $F_2(a_N)$: if $F_2(a_N) < 0$, Branch~2 has a unique root $\lambda^* \in (0, a_N)$ and Branch~1 has none; if $F_2(a_N) \ge 0$, Branch~2 has no root in $(0, a_N)$ and Branch~1 has a unique root $\lambda^* \in (0, a_N]$. Because the Hessian computation below shows $\ind(U_{\mathrm{inv}}) = 1$ (so $\min_{\SU(N)} V_A < E_{\mathrm{inv}}$), the unique global minima are precisely $U_\pm = e^{i\pi/N}\diag(e^{\pm i\phi_1^*},\dots,e^{\pm i\phi_N^*}) \in \Omega_\pm$, with $W(U_\pm) = \pm 1$ and $V_A(U_\pm) < E_{\mathrm{inv}}$. (When $N \in \{3,4,5\}$, any critical point $U \in \Omega$ has at most one index with $\cos\phi_j \le 0$: if two distinct indices $p \ne q$ had $\cos\phi_p \le 0$ and $\cos\phi_q \le 0$, then $-V_A(U) \le \sum_{j \notin \{p,q\}} a_j \le \sum_{j=1}^{N-2} a_j \le (\sum_{j=1}^{N-1} a_j) - a_N = -E_{\mathrm{inv}}$, contradicting $U \in \Omega$. Hence at least $N-1$ principal phases satisfy $|\phi_j| < \frac{\pi}{2}$ and at most one lies in $(-\pi, \pi)$, yielding $|W(U)| = \frac{1}{\pi}|\sum_{j=1}^N \phi_j| < \frac{N-1}{2} + 1 = \frac{N+1}{2} \le 3$; since $W(U) \in 2\Z+1$, this forces $W(U) \in \{\pm 1\}$, and no single-negative-cosine solution can sit at $p < N$ since $\theta_p \le \theta_N$ gives $\sum_{j\ne p}\theta_j - \theta_p \in (0, 2\pi)$, so $U_\pm$ are the sole critical points in $\Omega$. By contrast, for $N = 22$ and $A = e^{i\pi/22} I_{22}$, $-E_{\mathrm{inv}} = 20$ whereas the $W = +3$ critical point $\phi_j = 3\pi/22$ satisfies $-V_A = 22\cos(3\pi/22) > 20.01 > -E_{\mathrm{inv}}$, lying strictly inside $\Omega_+$ while remaining topologically separated from $\Omega_-$ by $W$.)
+\end{itemize}
+\end{itemize}
+
+\emph{Exact Hessian, Morse index, and universal $\phi^4$ criticality at $U_{\mathrm{inv}}$.} For $U_{\mathrm{inv}} = e^{i\pi/N}\diag(1,\dots,\allowbreak 1,-1) \in \SU(N)$, we have $H(U_{\mathrm{inv}}) = \diag(a_1,\dots,a_{N-1},-a_N)$. By~\eqref{eq:hess_VA}, $\Hess V_A(U_{\mathrm{inv}})$ is block-diagonal between:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item Root pairs $E_{jk}$ ($1 \le j < k \le N-1$): eigenvalue $\frac{1}{2}(a_j + a_k) > 0$ (multiplicity $2$ each).
+\item Root pairs $E_{jN}$ ($1 \le j \le N-1$): eigenvalue $\frac{1}{2}(a_j - a_N) \ge 0$ (multiplicity $2$ each; strictly positive if $a_j > a_N$ and zero if $a_j = a_N$, contributing $0$ negative eigenvalues and $2(m-1)$ zero modes where $m = \#\{j : a_j = a_N\}$).
+\item Cartan block $\mathfrak{t}_{\SU(N)}$: $Q_\perp^T \diag(a_1,\dots,a_{N-1},-a_N) Q_\perp$. By interlacing of the secular function $f(\mu) = \sum_{j=1}^{N-1}(a_j - \mu)^{-1} + (-a_N - \mu)^{-1}$, the $N-1$ Cartan eigenvalues satisfy $-a_N < \mu_1 \le a_{N-1} \le \dots \le a_1$. Thus $\mu_2, \dots, \mu_{N-1} > 0$, while the sign of $\mu_1$ is opposite to $f(0) = \Delta_H(A)$:
+\[
+\mu_1 > 0 \iff \Delta_H(A) < 0, \qquad \mu_1 = 0 \iff \Delta_H(A) = 0, \qquad \mu_1 < 0 \iff \Delta_H(A) > 0.
+\]
+\end{enumerate}
+Hence whenever $\Delta_H(A) > 0$, the Morse index is always $\ind(U_{\mathrm{inv}}) = 1$ with Hessian nullity $2(m-1)$, so $U_{\mathrm{inv}}$ is a non-degenerate index-$1$ saddle whenever $a_{N-1} > a_N$.
+
+Now suppose $\Delta_H(A) = 0$ and $N \ge 3$. Note that $\Delta_H(A) = 0$ forces $a_N^{-1} = \sum_{j=1}^{N-1} a_j^{-1} > a_{N-1}^{-1}$, so automatically $a_{N-1} > a_N$ and all non-Cartan root eigenvalues $\frac{1}{2}(a_j - a_N) > 0$ are strictly positive! Thus $U_{\mathrm{inv}}$ has a unique 1D zero mode $v_* = \|v_{\mathrm{raw}}\|_2^{-1} \diag(i u_1,\dots,i u_{N-1}, -i u_N)$ with $u_j := a_j^{-1} > 0$ and $u_N = \sum_{j=1}^{N-1} u_j$. Expanding $V_A(U_{\mathrm{inv}} e^{X}) = -\RePart\Tr(H_{\mathrm{inv}} e^{X})$ for arbitrary $X \in \su(N)$ (where $H_{\mathrm{inv}} = \diag(a_1,\dots,a_{N-1},-a_N)$ is real diagonal and $X^\dagger = -X$), every odd power $X^{2k+1}$ is skew-Hermitian, so $\RePart\Tr(H_{\mathrm{inv}} X^{2k+1}) = 0$ identically! In particular, the entire cubic Taylor tensor of $V_A$ at $U_{\mathrm{inv}}$ vanishes identically on $\su(N)$. Along $X = t v_*$, the quadratic term vanishes ($\sum_{j<N} a_j u_j^2 - a_N u_N^2 = \sum_{j<N} u_j - u_N = 0$), and the fourth-order term is
+\[
+\frac{t^4}{24 \|v_{\mathrm{raw}}\|_2^4}\left(-\sum_{j=1}^{N-1} a_j u_j^4 + a_N u_N^4\right)
+= \frac{t^4}{24 \|v_{\mathrm{raw}}\|_2^4}\left(u_N^3 - \sum_{j=1}^{N-1} u_j^3\right).
+\]
+Since $u_N = \sum_{j=1}^{N-1} u_j$ with $N-1 \ge 2$ strictly positive terms, strict cubic superadditivity $(\sum_{j=1}^{N-1} u_j)^3 - \sum_{j=1}^{N-1} u_j^3 > 0$, proved inductively for all $N \ge 3$ in Lean~4 (\texttt{all\_\allowbreak N\_\allowbreak cubic\_\allowbreak superadditivity}), establishes~\eqref{eq:quartic_c4}.
+
+\emph{Exact Heron barrier for $\SU(3)$ and near-critical scaling.} For $N = 3$ with $\Delta_H = a_1^{-1} + a_2^{-1} - a_3^{-1} > 0$, following the geometric triangle presentation of the $\SU(3)$ $\theta = \pi$ vacuum in Creutz~\cite{Creutz1995} and Smilga~\cite{Smilga1999}, the three inverse masses $(L_1, L_2, L_3) = (a_1^{-1}, a_2^{-1}, a_3^{-1})$ satisfy the strict triangle inequalities, so the angles $\phi_1^*, \phi_2^*, \phi_3^*$ solving $\sin\phi_j^* / L_j = \lambda^*$ with $\phi_1^* + \phi_2^* + \phi_3^* = \pi$ are precisely the interior angles of the Euclidean triangle with side lengths $(L_1, L_2, L_3)$. By the Law of Cosines,
+\[
+\cos\phi_1^* = \frac{L_2^2 + L_3^2 - L_1^2}{2 L_2 L_3} = \frac{a_1^2 a_2^2 + a_1^2 a_3^2 - a_2^2 a_3^2}{2 a_1^2 a_2 a_3},
+\]
+and cyclically for $\cos\phi_2^*, \cos\phi_3^*$. Summing gives $-V_A(U_+) = \sum_{j=1}^3 a_j \cos\phi_j^* = \frac{a_1^2 a_2^2 + a_2^2 a_3^2 + a_3^2 a_1^2}{2 a_1 a_2 a_3}$, and subtracting $-E_{\mathrm{inv}} = a_1 + a_2 - a_3$ yields the exact perfect square (Lean~4 theorem \texttt{dashen\_heron\_barrier\_identity})
+\[
+\Delta E_{\CP}(\SU(3); a) = \frac{(a_1 a_2 - a_1 a_3 - a_2 a_3)^2}{2 a_1 a_2 a_3} = \frac{a_1 a_2 a_3}{2}\left(\frac{1}{a_1} + \frac{1}{a_2} - \frac{1}{a_3}\right)^2.
+\]
+For general $N \ge 3$ near $\Delta_H \downarrow 0$ (on Branch~2), differentiating $-V_A(\lambda) = \sum_{j=1}^{N-1}\sqrt{a_j^2 - \lambda^2} \allowbreak - \sqrt{a_N^2 - \lambda^2}$ gives $\frac{d}{d\lambda}(-V_A(\lambda)) = -\lambda F_2'(\lambda)$; integrating by parts from $0$ to $\lambda^*$ using $F_2(0) = F_2(\lambda^*) = 0$ yields the exact identity $\Delta E_{\CP} = -\int_0^{\lambda^*} \lambda F_2'(\lambda)\,d\lambda = \int_0^{\lambda^*} F_2(\lambda)\,d\lambda$. Expanding $F_2(\lambda) = \Delta_H \lambda - \frac{1}{6}(a_N^{-3} - \sum_{j<N} a_j^{-3})\lambda^3 + O(\lambda^5) = 0$ gives $(\lambda^*)^2 = \frac{6 \Delta_H}{a_N^{-3} - \sum_{j<N} a_j^{-3}} + O(\Delta_H^2)$ and $\Delta E_{\CP} = \frac{3 \Delta_H^2}{2(a_N^{-3} - \sum_{j<N} a_j^{-3})} + O(\Delta_H^3)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:morse_dashen}(c)]
+For $G = \SO(N)$ and $A = \diag(a_1, \dots, a_{N-1}, -a_N)$ with $a_1 \ge \dots \ge a_N > 0$, write $S := \diag(1,\dots,1,-1) \in \Og^-(N)$, so $A = \tilde{A} S$ with $\tilde{A} = \diag(a_1,\dots,a_N) \succ 0$ and $\tilde{O} := S O \in \Og^-(N)$ ($\det \tilde{O} = -1$). Minimizing $V_A(O) = -\Tr(\tilde{A} \tilde{O})$ over $\tilde{O} \in \Og^-(N)$ is equivalent to maximizing $\sum_{j=1}^N a_j \tilde{O}_{jj}$. Since $\det\tilde{O} = -1$, $\tilde{O}$ has at least one real unit $(-1)$-eigenvector $v \in S^{N-1}$ satisfying $\tilde{O} v = \tilde{O}^T v = -v$. Let $w_j := \tilde{O} e_j$; then $\|w_j\| = 1$ and $\langle w_j, v \rangle = \langle e_j, \tilde{O}^T v \rangle = -v_j$. Decomposing $e_j = v_j v + e_j^\perp$ and $w_j = -v_j v + w_j^\perp$ with $\|e_j^\perp\|^2 = \|w_j^\perp\|^2 = 1 - v_j^2$, Cauchy--Schwarz gives
+\[
+\tilde{O}_{jj} = \langle e_j, w_j \rangle = -v_j^2 + \langle e_j^\perp, w_j^\perp \rangle \le -v_j^2 + (1 - v_j^2) = 1 - 2 v_j^2.
+\]
+Multiplying by $a_j > 0$ and summing yields
+\begin{equation}
+\label{eq:so_neg_det_bound}
+\Tr(\tilde{A}\tilde{O}) \le \sum_{j=1}^N a_j - 2\sum_{j=1}^N a_j v_j^2 \le \sum_{j=1}^{N-1} a_j - a_N,
+\end{equation}
+since $\sum_{j=1}^N a_j v_j^2 \ge a_N \sum_{j=1}^N v_j^2 = a_N$. Equality holds in~\eqref{eq:so_neg_det_bound} if and only if $v$ lies in the $m$-dimensional $a_N$-eigenspace $\operatorname{span}\{e_{N-m+1},\dots,e_N\}$ and $w_j^\perp = e_j^\perp$ for all $j$, i.e., $\tilde{O} = I_N - 2 v v^T$ with $v \in S^{m-1} \subset \R^m$. Multiplying on the left by $S$ yields $O = S(I_N - 2 v v^T)$, or equivalently $O^T = (I_N - 2 v v^T)S$ (identical set via $v \mapsto Sv$). Identifying $v \sim -v$ gives $\mathcal{M}_{\min} \cong \RP^{m-1}$. When $m = 1$ ($a_{N-1} > a_N$), $v = \pm e_N$ forces $O = I_N$ uniquely, with Hessian eigenvalues $\frac{1}{2}(a_i + a_j)$ ($i < j < N$) and $\frac{1}{2}(a_i - a_N)$ ($i < N$), whose minimum is $\frac{1}{2}(a_{N-1} - a_N) > 0$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:dynamical_gap}: Four-Regime Dynamical Phase Diagram}
+\label{sec:proof_thm4}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_bgw_phase_diagram.pdf}
+\caption{(a)~$N \le 3$ vs.\ $N \ge 4$ Bakry--\'Emery curvature CP-breaking dichotomy in the frustrated sector $N\pi - \theta \equiv \pi \pmod{2\pi}$: for $\SU(2)$ and $\SU(3)$ the global Hessian floor is attained at a CP-invariant matrix ($\Lambda_{\min} = \Lambda_{\min}^{\CP}$) for all external fields, while for every $N \ge 4$ every $r > r_c^{\mathrm{sym}}(N)$ strictly breaks CP ($\Lambda_{\min} < \Lambda_{\min}^{\CP}$), with $r_c^{\mathrm{sym}}(N) = 1 + \frac{\pi^2}{2(N-1)} + \frac{\pi^4}{8(N-1)^2} + O(N^{-3})$ (Theorem~\ref{thm:cp_dichotomy}). (b)~One-dimensional reduced-slice Schr\"odinger-conjugate spectral-gap illustration along the periodic CP-odd Cartan slice $V(t) = -c\cos t + \cos 2t$ (without Haar Jacobian or transverse directions), together with exact $\SO(2)$ ($V \equiv 0$, $\lambda_1 = 1/2$), illustrating the four dynamical scaling regimes proved for the full matrix-group diffusion in Theorem~\ref{thm:dynamical_gap}.}
+\label{fig:phase_diagram}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dynamical_gap}]
+Recall the standard Rothaus--Bakry--\'Emery chain $\lambda_1 \ge \alpha_{\LSI}$ (with convention $\operatorname{Ent}_\mu(f^2) \le \frac{2}{\alpha_{\LSI}} \mathcal{E}(f,f)$ and $\Var_\mu(f) \le \frac{1}{\lambda_1}\mathcal{E}(f,f)$) and the Bakry--\'Emery theorem~\cite{BakryEmery1985}: if $\Ric_G + \beta \Hess_G V_A \ge \kappa I$ globally on $G$ with $\kappa > 0$, then $\lambda_1 \ge \alpha_{\LSI} \ge \kappa$.
+
+\medskip\noindent\textbf{Part (a) (Strong-coupling fast mixing).} Immediate from Theorems~\ref{thm:be_duality} and~\ref{thm:cp_dichotomy}(a) applied to $\Ric_G + \beta \Hess_G V_A \ge (\rho_G + \beta \Lambda_{\min}(G,A)) I$.
+
+\medskip\noindent\textbf{Part (b) (Regime~I: Subcritical $\Theta(\beta)$ relaxation via Witten-commutator and IMS localization).}
+Let $U_0 \in G$ be the unique non-degenerate global minimum of $V_A$, with $\kappa_0 = \lambda_{\min}(\Hess_G V_A(U_0)) > 0$ and unit eigenvector $X_0 \in \g$.
+
+\emph{Upper bound:} In exponential normal coordinates $U = U_0 e^X$ on a small ball $B_\delta(U_0)$ ($\|X\|_{\g} < \delta$), choose a smooth radial cutoff $\eta \in C_c^\infty([0,\delta))$ with $\eta \equiv 1$ on $[0,\delta/2]$ and define $f(U) := \langle X, X_0\rangle_{\g}\, \eta(\|X\|_{\g})$. Expanding $V_A(U_0 e^X) = E_0 + Q(X) + C(X) + O(\|X\|^4)$ and the Haar Jacobian $J(X) = 1 + O(\|X\|^2)$ (even in $X$), oddness of $X \mapsto \langle X, X_0\rangle_{\g}$ against the leading Gaussian $e^{-\beta Q(X)}$ means the leading contribution to $\mathbb{E}_\mu[f]$ comes from the cubic factor $-\beta C(X)$ multiplied by $\langle X, X_0\rangle_{\g}$ (degree $4$ in $X$), yielding $\mathbb{E}_\mu[f] = O(\beta \cdot \beta^{-2}) = O(\beta^{-1})$ and hence $\mathbb{E}_\mu[f]^2 = O(\beta^{-2})$. Consequently Laplace's method gives $\Var_\mu(f) = (\beta \kappa_0)^{-1}(1 + O(\beta^{-1/2}))$ and $\mathcal{E}(f,f) = 1 + O(\beta^{-1/2})$, whence $\lambda_1 \le \mathcal{E}(f,f)/\Var_\mu(f) = \kappa_0 \beta + O(\beta^{1/2})$.
+
+\emph{Self-contained lower bound (valid even at degenerate saddles):} Conjugate $-\mathcal{L}_{G,\beta A}$ unitarily on $L^2(G, dU)$ to the Witten Laplacian $H_\beta^{(0)} := e^{-\beta V_A/2}(-\mathcal{L}_{G,\beta A})e^{\beta V_A/2} = -\Delta_G + \frac{\beta^2}{4}\|\nabla V_A\|_{\g}^2 - \frac{\beta}{2}\Delta_G V_A$, which satisfies $\mathcal{E}(g,g) = \langle \varphi, H_\beta^{(0)} \varphi \rangle_{L^2(G)}$ for $\varphi := g Z_\beta^{-1/2} e^{-\beta V_A/2}$. For any orthonormal basis $\{X_1, \dots, X_d\}$ of $\g$ (viewed as left-invariant vector fields on $G$), right-invariance of Haar measure $dU$ implies $X_j^\dagger = -X_j$ globally on $L^2(G, dU)$ with zero divergence. Defining $a_j := X_j + \frac{\beta}{2}(X_j V_A)$ and $a_j^\dagger = -X_j + \frac{\beta}{2}(X_j V_A)$, direct expansion gives the exact global identities
+\begin{equation}
+\label{eq:witten_fact}
+H_\beta^{(0)} = \sum_{j=1}^d a_j^\dagger a_j, \qquad
+a_1^\dagger a_1 = a_1 a_1^\dagger - \beta (X_1^2 V_A).
+\end{equation}
+Now let $U_* \in \operatorname{Crit}(V_A) \setminus \{U_0\}$ be any other critical point, where by hypothesis $\lambda_{\min}(\Hess_G V_A(U_*)) \allowbreak = -\gamma_* < 0$. Choosing $X_1 \in \g$ as a unit eigenvector for $-\gamma_*$, we have $X_1^2 V_A(U_*) = -\gamma_*$, so by continuity there exists $\delta_* > 0$ such that $X_1^2 V_A(U) \le -\frac{\gamma_*}{2}$ on $B_{\delta_*}(U_*)$. By~\eqref{eq:witten_fact}, \emph{every} $\psi \in C_c^\infty(B_{\delta_*}(U_*))$ satisfies (regardless of whether $\Hess_G V_A(U_*)$ has additional zero eigenvalues)
+\begin{equation}
+\label{eq:saddle_witten_lb}
+\langle \psi, H_\beta^{(0)} \psi \rangle_{L^2(G)} = \sum_{j=1}^d \|a_j \psi\|^2
+\ge \|a_1 \psi\|^2 = \|a_1^\dagger \psi\|^2 + \beta\int_G (-X_1^2 V_A)|\psi|^2\,dU
+\ge \frac{\gamma_*}{2}\beta\|\psi\|^2.
+\end{equation}
+Choose a small ball $B_{\delta_0}(U_0)$ in normal coordinates $U = U_0 e^X$ on which $\Hess_X V_A(U_0 e^X) \ge \frac{1}{2}\kappa_0 I$, the Riemannian metric distortion lies in $[1/2, 2]$, and the Haar Jacobian satisfies $J(X) \in [1/2, 2]$. By compactness of $\operatorname{Crit}(V_A) \setminus \{U_0\}$, cover $G$ by a finite smooth IMS partition of unity $\chi_0^2 + \sum_{k=1}^{M} \chi_k^2 + \chi_{\mathrm{out}}^2 \equiv 1$ such that $\chi_0 \equiv 1$ on $B_{\delta_0/2}(U_0)$, $\operatorname{supp}\chi_0 \subset B_{\delta_0}(U_0)$, each $\operatorname{supp}\chi_k \subset B_{\delta_k}(U_k)$ obeys~\eqref{eq:saddle_witten_lb} with constant $\gamma_k/2 > 0$, and on $\operatorname{supp}\chi_{\mathrm{out}}$ (bounded away from $\operatorname{Crit}(V_A)$) we have $\|\nabla V_A\|_{\g}^2 \ge \eta_{\mathrm{out}} > 0$. Set $\gamma_{\min} := \min_k (\gamma_k/2) > 0$. By the IMS localization formula~\cite{CyconFroeseKirschSimon1987} $H_\beta^{(0)} = \sum_\alpha \chi_\alpha H_\beta^{(0)} \chi_\alpha - \sum_\alpha \|\nabla\chi_\alpha\|_{\g}^2$ and non-negativity $\langle \chi_0\varphi, H_\beta^{(0)}(\chi_0\varphi)\rangle \ge 0$, for every $\beta \ge \beta_1 := 4(\|\Delta_G V_A\|_\infty + \gamma_{\min})/\eta_{\mathrm{out}}$ and every $g \in C^\infty(G)$ with $\int_G g\,d\mu_\beta = 0$, $\int_G g^2 d\mu_\beta = 1$:
+\begin{equation}
+\label{eq:ims_ext}
+\mathcal{E}(g, g) \ge \gamma_{\min}\beta \int_{G \setminus B_{\delta_0}(U_0)} g^2\,d\mu_\beta - C_{\mathrm{IMS}},
+\qquad C_{\mathrm{IMS}} := \sup_G \sum_\alpha \|\nabla \chi_\alpha\|_{\g}^2.
+\end{equation}
+Meanwhile, on the convex Euclidean ball $B_{\delta_0}(0) \subset \g$, the measure $\tilde{\mu}_\beta \propto e^{-\beta V_A(U_0 e^X)} J(X)\,dX$ is a bounded perturbation (factor $\le 4$ from $J \in [1/2, 2]$) of a $\frac{\kappa_0\beta}{2}$-strongly log-concave measure, so the Brascamp--Lieb~\cite{BrascampLieb1976} (or Bakry--\'Emery) and Holley--Stroock~\cite{HolleyStroock1987} inequalities yield the local Poincar\'e bound
+\[
+\mathcal{E}(g,g) \ge \int_{B_{\delta_0}(U_0)} \|\nabla g\|_{\g}^2\,d\mu_\beta
+\ge \frac{\kappa_0\beta}{16}\left(\int_{B_{\delta_0}(U_0)} g^2\,d\mu_\beta - \frac{\left(\int_{B_{\delta_0}(U_0)} g\,d\mu_\beta\right)^2}{\mu_\beta(B_{\delta_0}(U_0))}\right).
+\]
+Because $\int_G g\,d\mu_\beta = 0$, Cauchy--Schwarz gives $\left|\int_{B_{\delta_0}} g\,d\mu_\beta\right| = \left|\int_{G\setminus B_{\delta_0}} g\,d\mu_\beta\right| \le \mu_\beta(G\setminus B_{\delta_0})^{1/2} \le C' e^{-\beta h_0/2}$ for some $h_0 > 0$ (since $U_0$ is the unique global minimum). Averaging the local Poincar\'e bound with~\eqref{eq:ims_ext} (each weighted by $1/2$) gives
+\[
+\mathcal{E}(g, g) \ge \frac{1}{2}\min\!\left(\frac{\kappa_0}{16},\; \gamma_{\min}\right)\beta \underbrace{\left(\int_{B_{\delta_0}} g^2\,d\mu_\beta + \int_{G\setminus B_{\delta_0}} g^2\,d\mu_\beta\right)}_{= 1} - O(\beta e^{-\beta h_0}) - \frac{C_{\mathrm{IMS}}}{2},
+\]
+which yields $\lambda_1(G, \beta A) \ge c_1(A,G)\beta$ for all $\beta \ge \beta_0(A,G)$ with explicit constant $c_1(A,G) := \frac{1}{4}\min(\kappa_0/16,\; \gamma_{\min})$. (Note that when $V_A$ is Morse, classical harmonic approximation~\cite{Witten1982,Simon1983,HelfferSjostrand1984,CyconFroeseKirschSimon1987,BovierEckhoffGayrardKlein2004,HelfferKleinNier2004,MenzSchlichting2014} identifies the sharp leading coefficient as $\min(\kappa_0, \min_{\mathrm{ind}=1} |\mu_-|)$, which can be strictly smaller than $\kappa_0$.)
+
+Finally, we verify the hypothesis ($\lambda_{\min}(\Hess_G V_A(U_*)) < 0$ for every $U_* \in \operatorname{Crit}(V_A) \setminus \{U_0\}$) unconditionally for every listed family with arbitrary $a_1 \ge \dots \ge a_N > 0$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item On $\U(N)$ and $\Sp(n)$, block-diagonalization in eigenspaces of $A^\dagger A$ reduces every $U_* \ne I$ to diagonal signs $s_j \in \{\pm 1\}$ with at least one $s_p = -1$, giving a strictly negative Cartan eigenvalue $-a_p < 0$.
+\item On $\SO(N)$ ($\sigma = +1$), every $O_* \ne I_N$ has at least two $-1$ eigenvalues $s_p = s_q = -1$, giving a negative root eigenvalue $-\frac{1}{2}(a_p + a_q) < 0$. On $\SO(N)$ ($\sigma = -1$, $a_{N-1} > a_N$), every $O_* \ne I_N$ has an odd number of $(-1)$'s in $\tilde{O}_* = S O_*$: either at least two $(-1)$'s (root eigenvalue $-\frac{1}{2}(a_p + a_q) < 0$) or a single $(-1)$ at $p < N$ (root eigenvalue $\frac{1}{2}(a_N - a_p) < 0$).
+\item On $\SU(N)$ at $\theta = \pi$ with $\Delta_H(A) < 0$ (all $N \ge 2$), $\Delta_H < 0$ forces $a_{N-1} > a_N$ (for $N \ge 3$, since $a_{N-1}=a_N$ gives $\Delta_H > 0$; for $N=2$, $\Delta_H = a_1^{-1} - a_2^{-1} < 0 \iff a_1 > a_2$). In the proof of Theorem~\ref{thm:morse_dashen}(b), $\Delta_H < 0$ excluded all critical points with $\le 1$ non-positive cosine other than $U_{\mathrm{inv}}$ (including all $|W| \ge 3$ and $p < N$ cases, since $\sum_{j<N}\theta_j(a_N) < \pi/2$). Every remaining critical point $U_* \ne U_{\mathrm{inv}}$ therefore has at least two indices $p < q$ with $\cos\phi_p, \cos\phi_q \le 0$. Because $|\lambda| \le a_N < a_{N-1} \le a_p$, we have $\cos\phi_p < 0$ strictly, giving a strictly negative root eigenvalue $\frac{1}{2}(a_p\cos\phi_p + a_q\cos\phi_q) < 0$.
+\item On $\SU(2)$ and $\SU(3)$ at $\theta = 0$, every critical point $U_* \ne I_N$ has diagonalized phases $\phi_j \in (-\pi, \pi]$ with $a_j\sin\phi_j = \lambda$ and $\sum_{j=1}^N \phi_j \equiv 0 \pmod{2\pi}$. If $\lambda = 0$, an even positive number of $\phi_j$ equal $\pi$, giving two strictly negative cosines and a negative root eigenvalue $-\frac{1}{2}(a_p + a_q) < 0$ (note that at $a = (3, 2, 6/5)$ on $\SU(3)$, $\diag(-1,-1,1)$ has a zero Cartan eigenvalue because $a_1^{-1} + a_2^{-1} = a_3^{-1}$, yet still has the strictly negative root eigenvalue $-5/2$, which our Witten-commutator proof handles unconditionally). If $\lambda > 0$, then $\phi_j \in (0, \pi)$ for all $j$, so $\sum_{j=1}^N \phi_j \in (0, N\pi)$ forces $\sum \phi_j = 2\pi$ (only possible for $N = 3$); since each $\phi_j < \pi$, at least two phases exceed $\pi/2$, giving two strictly negative cosines and a strictly negative root eigenvalue $\frac{1}{2}(a_p\cos\phi_p + a_q\cos\phi_q) < 0$ (and symmetrically for $\lambda < 0$). By contrast, on $\SU(N)$ at $\theta = 0$ with $N \ge 5$ and $A = I_N$, the center elements $e^{\pm 2\pi i/N} I_N$ have $\cos(2\pi/N) > 0$ and form metastable local minima, producing exponentially small tunneling eigenvalues rather than $\Theta(\beta)$ relaxation.
+\end{itemize}
+
+\medskip\noindent\textbf{Part (c) (Regime~II: Critical Dashen $\phi^4$ anomalous slowing).}
+Let $G = \SU(N)$ ($N \ge 3$), $\theta = \pi$, and $\Delta_H(A) = 0$. By Theorem~\ref{thm:morse_dashen}(b), $\Delta_H(A) = 0$ automatically forces $a_{N-1} > a_N$, $U_{\mathrm{inv}} = e^{i\pi/N}\diag(1,\dots,1,-1) \in \SU(N)$ is the unique global minimum, the Hessian on $v_*^\perp \subset \su(N)$ is strictly positive with minimum eigenvalue $\kappa_\perp > 0$ and maximum eigenvalue $L_\perp < \infty$, the entire cubic Taylor tensor of $V_A$ at $U_{\mathrm{inv}}$ vanishes identically on $\su(N)$, and the quartic derivative along $v_*$ is $24 c_4(A) > 0$.
+
+In exponential coordinates $U = U_{\mathrm{inv}} \exp(t v_* + Y_\perp)$ ($t \in \R$, $Y_\perp \in v_*^\perp$), Taylor's theorem with vanishing cubic term gives a radius $\delta > 0$ and constants $0 < c_4^- \le c_4(A) \le c_4^+$, $0 < \kappa_\perp^- \le \kappa_\perp^+$, $C_{\mathrm{mix}} > 0$ such that on the cylinder $Q_\delta := \{|t| \le \delta,\; \|Y_\perp\|_{\g} \le \delta\}$,
+\begin{equation}
+\label{eq:quartic_enclosure}
+c_4^- t^4 + \frac{\kappa_\perp^-}{2} \|Y_\perp\|_{\g}^2
+\le V_A(U) - E_{\mathrm{inv}}
+\le c_4^+ t^4 + \frac{\kappa_\perp^+}{2}\|Y_\perp\|_{\g}^2 + C_{\mathrm{mix}} t^2 \|Y_\perp\|_{\g}^2.
+\end{equation}
+(There is no $t^3 \|Y_\perp\|$ term of lower order than $t^4 + t^2\|Y_\perp\|^2$ because by Cauchy--Schwarz $|t^3|\|Y_\perp\| \le \varepsilon t^4 + C_\varepsilon t^2\|Y_\perp\|^2$, and the quadratic term in $Y_\perp$ dominates $t^2\|Y_\perp\|^2$ for small $\delta$.) Shrinking $\delta$ so that $C_{\mathrm{mix}}\delta^2 \le \frac{1}{2}\kappa_\perp^+$, the upper bound simplifies to $c_4^+ t^4 + \kappa_\perp^+ \|Y_\perp\|_{\g}^2$ on $Q_\delta$, while outside $Q_\delta$, compactness and uniqueness of $U_{\mathrm{inv}}$ give $V_A(U) - E_{\mathrm{inv}} \ge h_\delta > 0$.
+
+Choose a smooth even cutoff $\eta \in C_c^\infty((-\delta, \delta))$ with $\eta \equiv 1$ on $[-\delta/2, \delta/2]$ and define the test function $f(U) := t\,\eta(t)\,\eta(\|Y_\perp\|_{\g})$ on $Q_\delta$ (and $0$ outside $Q_\delta$). Under the exact CP involution $\mathcal{C}(U) = e^{2\pi i/N}\overline{U}$ on $\SU(N)$, we have $\mathcal{C}(U_{\mathrm{inv}} e^X) = U_{\mathrm{inv}} e^{\overline{X}}$ (since $\mathcal{C}(U_{\mathrm{inv}}) = U_{\mathrm{inv}}$) and $V_A(\mathcal{C}(U)) = V_A(U)$. Because $v_*$ is purely imaginary diagonal, $\overline{v_*} = -v_*$, while $X \mapsto \overline{X}$ is an isometry preserving $v_*^\perp$ and $\|Y_\perp\|_{\g}$. Therefore $\mathcal{C}$ preserves $Q_\delta$ and obeys $t(\mathcal{C}(U)) = -t(U)$ and $f(\mathcal{C}(U)) = -f(U)$, whence $\mathbb{E}_\mu[f] = 0$ \emph{identically}.
+
+Let $d = d_G = N^2 - 1$. Using the Jacobian bounds $\frac{1}{2} \le J(t, Y_\perp) \le 2$ on $Q_\delta$ (for small $\delta$), we estimate the unnormalized numerator and denominator:
+\begin{align*}
+Z_{\mathrm{num}} &:= \int_G e^{-\beta(V_A(U) - E_{\mathrm{inv}})}\,dU
+\le 2\int_{Q_\delta} e^{-\beta(c_4^- t^4 + \frac{1}{2}\kappa_\perp^-\|Y_\perp\|^2)}\,dt\,dY_\perp + e^{-\beta h_\delta} \\
+&\le K_1 \beta^{-\frac{1}{4} - \frac{d-1}{2}},\\
+\int_G f^2 e^{-\beta(V_A - E_{\mathrm{inv}})}\,dU
+&\ge \frac{1}{2}\int_{Q_{\delta/2}} t^2 e^{-\beta(c_4^+ t^4 + \kappa_\perp^+ \|Y_\perp\|^2)}\,dt\,dY_\perp
+\ge K_2 \beta^{-\frac{3}{4} - \frac{d-1}{2}},
+\end{align*}
+for all $\beta \ge \beta_0(A)$ (by the rescaling $s = \beta^{1/4} t$, $z = \beta^{1/2} Y_\perp$). Hence $\Var_\mu(f) = \int f^2 d\mu \ge (K_2/K_1)\beta^{-1/2}$. Meanwhile, on $Q_\delta$ we have $\|\nabla f\|_{\g}^2 \le M_f < \infty$ uniformly in $\beta$, so $\mathcal{E}(f,f) \le M_f$. The Rayleigh quotient therefore yields
+\[
+\lambda_1(\SU(N), \beta A; \pi) \le \frac{\mathcal{E}(f,f)}{\Var_\mu(f)} \le \frac{M_f K_1}{K_2}\,\beta^{1/2},
+\]
+proving~\eqref{eq:regime2}.
+
+\medskip\noindent\textbf{Part (d) (Regime~III: Supercritical exponential CP freezing with zero $\varepsilon$-loss).}
+Let $G = \SU(N)$ ($N \ge 3$), $\theta = \pi$, and $\Delta_H(A) > 0$. By Theorem~\ref{thm:morse_dashen}(b), the open sublevel set $\Omega := \{U \in \SU(N) : V_A(U) < E_{\mathrm{inv}}\}$ splits via the locally constant principal spectral winding $W(U) \in 2\Z + 1$ into strictly disjoint $\mathcal{C}$-conjugate open sets $\Omega_+ \ni U_+$ and $\Omega_- = \mathcal{C}(\Omega_+) \ni U_- = \mathcal{C}(U_+)$, with global minimum energy $E_{\min} = V_A(U_\pm) = E_{\mathrm{inv}} - \Delta E_{\CP}(A)$.
+
+Choose $r_* > 0$ small enough that the geodesic ball $B_{r_*}(U_+) \subset \Omega_+$, and fix $\beta \ge \beta_0(A) := \max\!\big(r_*^{-2},\; (a_1/2 + 2)/\Delta E_{\CP}(A)\big)$. Set $\varepsilon := \beta^{-1} \le \frac{1}{2}\Delta E_{\CP}(A)$ and define the continuous, piecewise-smooth, globally Lipschitz $\mathcal{C}$-odd ramp function $f_\beta : \SU(N) \to [-1, 1]$ by
+\[
+f_\beta(U) := \begin{cases}
++1 & U \in \Omega_+,\; V_A(U) \le E_{\mathrm{inv}} - 2\varepsilon,\\
+\dfrac{E_{\mathrm{inv}} - \varepsilon - V_A(U)}{\varepsilon} & U \in \Omega_+,\; E_{\mathrm{inv}} - 2\varepsilon < V_A(U) < E_{\mathrm{inv}} - \varepsilon,\\
+-f_\beta(\mathcal{C}(U)) & U \in \Omega_-,\\
+0 & \text{otherwise.}
+\end{cases}
+\]
+Because $f_\beta$ vanishes identically on a neighborhood of $\partial\Omega_+ \cup \partial\Omega_- \subset \{V_A = E_{\mathrm{inv}}\}$, it is globally Lipschitz on $\SU(N)$ with weak gradient supported on the two energy strips $S_\pm := \{U \in \Omega_\pm : E_{\mathrm{inv}} - 2\varepsilon < V_A(U) < E_{\mathrm{inv}} - \varepsilon\}$, where
+\[
+\|\nabla f_\beta(U)\|_{\g} = \frac{\|\nabla V_A(U)\|_{\g}}{\varepsilon} \le \beta L_A, \qquad L_A := \sup_{U \in \SU(N)} \|\nabla V_A(U)\|_{\g} \le \sqrt{N} a_1.
+\]
+By $\mathcal{C}$-oddness and $V_A(\mathcal{C}(U)) = V_A(U)$, $\mathbb{E}_\mu[f_\beta] = 0$ identically. On $S_+ \cup S_-$, $V_A(U) \ge E_{\mathrm{inv}} - 2\beta^{-1}$, so
+\[
+\int_{\SU(N)} \|\nabla f_\beta\|_{\g}^2 e^{-\beta V_A}\,dU \le (\beta L_A)^2 e^2 e^{-\beta E_{\mathrm{inv}}}.
+\]
+Meanwhile, since $U_+$ is a critical point with $\Hess_G V_A(U) \le a_1 I$ everywhere on $\SU(N)$, integrating twice along geodesics from $U_+$ yields $V_A(U) - E_{\min} \le \frac{1}{2} a_1 \operatorname{dist}(U, U_+)^2$. On the geodesic ball $B_r(U_+)$ of radius $r := \beta^{-1/2} \le r_*$, we have $V_A(U) - E_{\min} \le \frac{a_1}{2\beta} \le \Delta E_{\CP}(A) - \frac{2}{\beta}$ (precisely by $\beta \ge (a_1/2 + 2)/\Delta E_{\CP}(A)$), so $V_A(U) \le E_{\mathrm{inv}} - 2\varepsilon$ and hence $f_\beta \equiv 1$ on all of $B_r(U_+)$ (and $f_\beta \equiv -1$ on $B_r(U_-)$). Therefore
+\[
+\int_{\SU(N)} f_\beta^2 e^{-\beta V_A}\,dU \ge 2 \operatorname{Vol}(B_r(U_+)) e^{-a_1/2} e^{-\beta E_{\min}} \ge c_0 \beta^{-d_G/2} e^{-\beta E_{\min}}
+\]
+(where $c_0 > 0$ absorbs the factor $e^{-a_1/2}$ and the geodesic ball volume constant). Dividing numerator by denominator (canceling $Z_{\SU(N)}(\beta A)$) gives
+\[
+\alpha_{\LSI} \le \lambda_1 \le \frac{\mathcal{E}(f_\beta, f_\beta)}{\Var_\mu(f_\beta)} \le \frac{e^{2} L_A^2}{c_0}\, \beta^{2 + d_G/2}\, e^{-\beta(E_{\mathrm{inv}} - E_{\min})},
+\]
+establishing~\eqref{eq:regime3} with zero $\varepsilon$-loss in the exact exponent $\Delta E_{\CP}(A) = E_{\mathrm{inv}} - E_{\min}$.
+
+\medskip\noindent\textbf{Part (e) (Regime~IV: Exact $\SO(N)$ Goldstone spectral-gap limit $\lim_{\beta\to\infty} \lambda_1 = m/4$).}
+Let $G = \SO(N)$ ($N \ge 2$) and $A = \diag(a_1, \dots, a_{N-m}, a_N, \dots, a_N, -a_N)$ with $a_1 \ge \dots \ge a_{N-m} > a_N > 0$ and multiplicity $m \ge 2$. Write $S := \diag(1,\dots,1,-1)$ and $S_m := \diag(1,\dots,1,-1) \in \Og^-(m)$. By Theorem~\ref{thm:morse_dashen}(c), the global minimal manifold is $\mathcal{M}_{\min} = \{O(v) := S(I_N - 2 v v^T) : v \in S^{m-1} \subset \operatorname{span}\{e_{N-m+1},\dots,e_N\}\} \cong \RP^{m-1}$.
+
+\emph{Step 1 (Induced metric and $\SO(m)$-equivariance).} For any tangent vector $\dot{v} \in T_v S^{m-1}$ ($\langle v, \dot{v}\rangle = 0$), differentiating $O(v) = S(I_N - 2 v v^T)$ gives $\dot{O} = -2 S(\dot{v} v^T + v \dot{v}^T)$, whose squared Frobenius norm is
+\[
+\|\dot{O}\|_{\so(N)}^2 = \Tr(\dot{O}^T \dot{O}) = 4\Tr\!\big((\dot{v} v^T + v \dot{v}^T)^2\big) = 8\|\dot{v}\|^2.
+\]
+Hence $(\mathcal{M}_{\min}, g_{\mathrm{Frob}})$ is isometric to $(\RP^{m-1}, 8 g_{S^{m-1}})$. Because the lowest non-constant eigenfunctions of $-\Delta_{\RP^{m-1}}$ are the degree-$2$ spherical harmonics (such as $h(v) := 2 v_{m-1} v_m$, with eigenvalue $2(2 + m - 2) = 2m$ on the unit sphere $S^{m-1}$), rescaling the metric by $8$ yields the exact intrinsic Laplace--Beltrami spectral gap
+\[
+\lambda_1(\mathcal{M}_{\min}, g_{\mathrm{Frob}}) = \frac{2m}{8} = \frac{m}{4}.
+\]
+Furthermore, the connected group $\SO(m)$ acts on $\SO(N)$ by Riemannian isometries
+\[
+\Phi_W(O) := \diag(I_{N-m}, S_m W S_m)\, O\, \diag(I_{N-m}, W^T) \qquad (W \in \SO(m)).
+\]
+Since $S \Phi_W(O) = \diag(I_{N-m}, W)(S O)\diag(I_{N-m}, W^T)$ and $\tilde{A} = \diag(a_1, \dots, a_{N-m}, a_N I_m)$ commutes with $\diag(I_{N-m}, W)$, we have $V_A(\Phi_W(O)) = V_A(O)$ identically on $\SO(N)$, while $\Phi_W(O(v)) = O(W v)$ acts transitively on $\mathcal{M}_{\min} \cong \RP^{m-1}$.
+
+\emph{Step 2 (Sharp upper bound $\limsup_{\beta\to\infty} \lambda_1 \le m/4$).} Let $U_\delta := \{O \in \SO(N) : \operatorname{dist}(O, \mathcal{M}_{\min}) < \delta\}$ be a smooth $\SO(m)$-invariant tubular neighborhood on which the nearest-point Riemannian orthogonal projection $\pi : U_\delta \to \mathcal{M}_{\min}$ is smooth. Let $\eta \in C_c^\infty([0, \delta))$ satisfy $\eta \equiv 1$ on $[0, \delta/2]$, and define the normal-extension test function $f(O) := h(\pi(O))\,\eta(\operatorname{dist}(O, \mathcal{M}_{\min}))$ on $U_\delta$ (and $0$ outside $U_\delta$), where $h(O(v)) := 2 v_{m-1} v_m$. Under the isometry $O \mapsto R O R$ with $R := \diag(1,\dots,1,-1,1)$ (flipping coordinate $N-1$), $V_A(R O R) = V_A(O)$, $\mathcal{M}_{\min}$ is preserved, and $v_{m-1} \mapsto -v_{m-1}$, so $f(R O R) = -f(O)$ and $\mathbb{E}_\mu[f] = 0$ identically for all $\beta \ge 0$. At every $O_0 \in \mathcal{M}_{\min}$, $d\pi_{O_0} : T_{O_0}\SO(N) \to T_{O_0}\mathcal{M}_{\min}$ is the orthogonal projection, so the ambient gradient $\nabla f(O_0)$ has zero normal component and equals the intrinsic gradient $\nabla_{\mathcal{M}} h(O_0)$. By smoothness on $U_{\delta/2}$, $\|\nabla f(O)\|_{\g}^2 = \|\nabla_{\mathcal{M}} h(\pi(O))\|_{g_{\mathcal{M}}}^2 + O(\operatorname{dist}(O, \mathcal{M}_{\min}))$. Because $\Phi_W$ preserves both $V_A$ and the Frobenius metric and acts transitively on $\mathcal{M}_{\min}$, the transverse Hessian eigenvalues at $O_0 = I_N \in \mathcal{M}_{\min}$ (specifically $\frac{1}{2}(a_i + a_j)$ for $i < j \le N-m$, $\frac{1}{2}(a_i + a_N)$ for $i \le N-m < j < N$, $\frac{1}{2}(a_i - a_N) > 0$ for $i \le N-m$ and $j = N$, and $a_N > 0$ on the remaining $\frac{1}{2}(m-1)(m-2)$ transverse directions of $\so(m)$) are strictly positive and constant along $\mathcal{M}_{\min}$. Hence $d\mu_{\SO(N), \beta A}$ concentrates weakly onto the normalized intrinsic Riemannian volume measure $d\nu_{\mathcal{M}} := d\operatorname{vol}_{\mathcal{M}} / \operatorname{Vol}(\mathcal{M}_{\min})$ as $\beta \to \infty$, giving
+\[
+\limsup_{\beta \to \infty} \lambda_1(\SO(N), \beta A)
+\le \lim_{\beta \to \infty} \frac{\mathcal{E}_\beta(f,f)}{\Var_\mu(f)}
+= \frac{\int_{\mathcal{M}_{\min}} \|\nabla_{\mathcal{M}} h\|_{g_{\mathcal{M}}}^2\,d\nu_{\mathcal{M}}}{\int_{\mathcal{M}_{\min}} h^2\,d\nu_{\mathcal{M}}}
+= \frac{m}{4}.
+\]
+
+\emph{Step 3 (Matching lower bound $\liminf_{\beta\to\infty} \lambda_1 \ge m/4$).} First, every critical point $O_* \in \SO(N) \setminus \mathcal{M}_{\min}$ has a strictly negative Hessian eigenvalue: by Theorem~\ref{thm:morse_dashen}(a), $\tilde{O}_* = S O_*$ block-diagonalizes into the singular eigenspaces of $A^T A$ with eigenvalues $\pm 1$ and an odd number of $(-1)$'s; if there are at least two $(-1)$'s, they yield a root eigenvalue $-\frac{1}{2}(a_p + a_q) < 0$, and if there is a single $(-1)$ outside the $a_N$-eigenspace (since $O_* \notin \mathcal{M}_{\min}$), it yields a root eigenvalue $\frac{1}{2}(a_N - a_p) < 0$. By the exact Witten-commutator and IMS argument of Part~(b) (equations~\eqref{eq:witten_fact}--\eqref{eq:ims_ext}), for any fixed small $\delta > 0$ there exist $c_* > 0$ and $C_{\mathrm{IMS}}(\delta) > 0$ such that for all sufficiently large $\beta$ and every $g \in C^\infty(\SO(N))$ with $\int g\,d\mu_\beta = 0$, $\int g^2\,d\mu_\beta = 1$,
+\begin{equation}
+\label{eq:so_ims_ext}
+\mathcal{E}(g, g) \ge c_* \beta \int_{\SO(N) \setminus U_\delta} g^2\,d\mu_\beta - C_{\mathrm{IMS}}(\delta).
+\end{equation}
+Inside $U_\delta$, parametrize points via the $\SO(m)$-equivariant normal exponential map $(O_0, y) \mapsto \operatorname{Exp}^\perp_{O_0}(y)$ ($O_0 \in \mathcal{M}_{\min}$, $y \in B_\delta^\perp(O_0)$). By $\SO(m)$-invariance of $V_A$ and $g_{\mathrm{Frob}}$, the marginal of $\mu_\beta|_{U_\delta}$ on $\mathcal{M}_{\min}$ is identically $d\nu_{\mathcal{M}}$, and the conditional fiber measure $\rho_\beta(O_0, y)\,dy$ on $B_\delta^\perp(O_0)$ is carried isometrically along $\mathcal{M}_{\min}$ by $\Phi_W$. Define the fiberwise conditional expectation $\bar{g}(O_0) := \int_{B_\delta^\perp(O_0)} g(\operatorname{Exp}^\perp_{O_0}(y))\,\rho_\beta(O_0, y)\,dy$. For any $O_0 = O(v) \in \mathcal{M}_{\min}$ and orthonormal basis $\{e_1, \dots, e_{m-1}\}$ of $v^\perp \subset \R^m$, the generators $\xi_a := \frac{1}{\sqrt{8}}(e_a v^T - v e_a^T) \in \so(m)$ produce Killing fields $\tilde{u}_a(O) := \left.\frac{d}{dt}\right|_{t=0} \Phi_{e^{t\xi_a}}(O)$ that form an orthonormal basis of $T_{O_0}\mathcal{M}_{\min}$ at $O_0$. Because $\Phi_{e^{t\xi_a}}$ preserves $V_A$, $g_{\mathrm{Frob}}$, and $B_\delta^\perp$, differentiating $\bar{g}(\Phi_{e^{t\xi_a}}(O_0))$ moves inside the fiber integral with zero covariance term:
+\[
+\tilde{u}_a(\bar{g})(O_0) = \int_{B_\delta^\perp(O_0)} \langle \nabla g, \tilde{u}_a \rangle_{\g}\,\rho_\beta(O_0, y)\,dy.
+\]
+Since the Gram matrix $G_{ab}(y) = \langle \tilde{u}_a, \tilde{u}_b\rangle_{\g}$ equals $I_{m-1}$ at $y = 0$, compactness and $\SO(m)$-invariance give $G(y) \preceq (1 + C\delta) I_{m-1}$ uniformly on $U_\delta$. Applying Cauchy--Schwarz and summing over $a = 1, \dots, m-1$ yields
+\[
+\|\nabla_{\mathcal{M}} \bar{g}(O_0)\|_{g_{\mathcal{M}}}^2
+\le (1 + C\delta)\int_{B_\delta^\perp(O_0)} \|\nabla g(\operatorname{Exp}^\perp_{O_0}(y))\|_{\g}^2\,\rho_\beta(O_0, y)\,dy.
+\]
+Meanwhile, on each convex Euclidean fiber $B_\delta^\perp(O_0)$, $V_A$ is $\frac{1}{2}\kappa_\perp$-strongly convex, where $\kappa_\perp := \min(\frac{1}{2}(a_{N-m}-a_N),\, a_N) > 0$, with bounded tubular Jacobian $J_\perp \in [\frac{1}{2}, 2]$ (for small $\delta$), so Brascamp--Lieb and Holley--Stroock yield the uniform fiberwise Poincar\'e bound $\Var_{\rho_\beta(O_0,\cdot)}(g) \le \frac{C'}{\beta}\int_{B_\delta^\perp} \|\nabla g\|_{\g}^2\,\rho_\beta\,dy$. By the conditional variance decomposition on $U_\delta$ together with $\lambda_1(\mathcal{M}_{\min}) = m/4$,
+\[
+\Var_{\mu_\beta|_{U_\delta}}(g) = \Var_{\nu_{\mathcal{M}}}(\bar{g}) + \mathbb{E}_{O_0}\!\big[\Var_{\rho_\beta(O_0,\cdot)}(g)\big]
+\le \left(\frac{4}{m}(1 + C\delta) + \frac{C'}{\beta}\right)\frac{1}{\mu_\beta(U_\delta)}\int_{U_\delta} \|\nabla g\|_{\g}^2\,d\mu_\beta.
+\]
+Using $\left|\int_{U_\delta} g\,d\mu_\beta\right| = \left|\int_{\SO(N)\setminus U_\delta} g\,d\mu_\beta\right| \le \mu_\beta(\SO(N)\setminus U_\delta)^{1/2} = O(e^{-\beta c_\delta/2})$ and splitting $\mathcal{E}(g,g) = (1 - \beta^{-1/2})\mathcal{E}(g,g) + \beta^{-1/2}\mathcal{E}(g,g)$ to combine this bound with~\eqref{eq:so_ims_ext} (where $\beta^{-1/2}(c_*\beta) = c_*\beta^{1/2} \gg m/4$ as $\beta \to \infty$), we obtain $\liminf_{\beta\to\infty} \lambda_1(\SO(N), \beta A) \ge \frac{m}{4}(1 + C\delta)^{-1}$. Letting $\delta \downarrow 0$ yields $\liminf_{\beta\to\infty} \lambda_1(\SO(N), \beta A) \ge \frac{m}{4}$, completing the proof of~\eqref{eq:regime4}.
+
+\emph{Step 4 (Elementary finite-$\beta$ matrix-entry bound).} For the non-asymptotic bound at arbitrary $\beta \ge 0$, take $f_0(O) := O_{N-1,N}$, which is odd under $O \mapsto R O R$ so $\mathbb{E}_\mu[f_0] = 0$. In the orthonormal basis $E_{ab} = \frac{1}{\sqrt{2}}(e_{ab} - e_{ba})$ ($1 \le a < b \le N$) of $\so(N)$, $(O E_{ab})_{ij} = \frac{1}{\sqrt{2}}(O_{ia}\delta_{bj} - O_{ib}\delta_{aj})$, so summing squares over $a < b$ gives the exact pointwise identity
+\begin{equation}
+\label{eq:so_grad_entry}
+\|\nabla O_{ij}\|_{\so(N)}^2 = \frac{1}{2}\sum_{k \ne j} O_{ik}^2 = \frac{1}{2}\big(1 - O_{ij}^2\big).
+\end{equation}
+Hence $\lambda_1(\SO(N), \beta A) \le \mathcal{E}(f_0, f_0)/\Var_\mu(f_0) = \frac{1 - \mathbb{E}_\mu[O_{N-1,N}^2]}{2\,\mathbb{E}_\mu[O_{N-1,N}^2]}$ for every $\beta \ge 0$. As $\beta \to \infty$, $O_{N-1,N}(v) = 2 v_{m-1} v_m$ and $\mathbb{E}_{v\in S^{m-1}}[v_1^2 v_2^2] = \frac{1}{m(m+2)}$ give $\lim_{\beta\to\infty}\mathbb{E}_\mu[O_{N-1,N}^2] = \frac{4}{m(m+2)}$ and limit $\frac{m(m+2)-4}{8}$ (which coincides with $\frac{m}{4} = \frac{1}{2}$ at $m = 2$, exact on $\SO(2)$ where $V_A \equiv 0$, while strictly weaker than $\frac{m}{4}$ for $m \ge 3$ due to non-vanishing transverse gradient components of $O_{N-1,N}$).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:integrability}: \texorpdfstring{Finite-$N$}{Finite-N} Integrability, Jack Duality, and Topological Decay}
+\label{sec:proof_thm5}
+
+\begin{proof}[Proof of Theorem~\ref{thm:integrability}(a)--(b)]
+The zonal and Jack hypergeometric expansions of the one-link integrals $Z_{\Og(N)}(A_{\Og})$, $Z_{\U(N)}(2A_{\U})$, and $Z_{\Sp(n)}(A_{\Sp})$ stated in Theorem~\ref{thm:integrability}(a) are classical~\cite{Herz1955,James1964,Muirhead1982,Macdonald1995}:
+\begin{equation}
+\label{eq:jack_0f1}
+{}_0F_1^{(\alpha)}(\gamma; c X) = \sum_{d=0}^\infty \frac{c^d}{d!} \sum_{\lambda \vdash d} \frac{C_\lambda^{(\alpha)}(X)}{(\gamma)_\lambda^{(\alpha)}},
+\end{equation}
+where $C_\lambda^{(\alpha)}$ are the Jack symmetric polynomials normalized by $\sum_{\lambda \vdash d} C_\lambda^{(\alpha)}(X) = p_1(X)^d$ and $(\gamma)_\lambda^{(\alpha)} := \prod_{(i,j) \in \lambda} (\gamma - \frac{i-1}{\alpha} + j - 1)$ is the generalized Pochhammer symbol. Recall Macdonald's duality involution $\omega_\alpha$ on symmetric functions~\cite[Ch.~VI, (10.17)--(10.22)]{Macdonald1995}, defined on power sums by $\omega_\alpha(p_k) = (-1)^{k-1}\alpha p_k$, which maps $C_\lambda^{(\alpha)}$ to $C_{\lambda'}^{(1/\alpha)}$ via
+\[
+C_{\lambda'}^{(1/\alpha)}(Y)\big|_{p_k \mapsto (-1)^{k-1}\alpha^{-1} p_k} = \alpha^{-|\lambda|} C_\lambda^{(\alpha)}(Y)
+\iff C_{\lambda'}^{(1/\alpha)}(p_k \mapsto -\alpha^{-1} p_k) = (-1)^{|\lambda|} \alpha^{-|\lambda|} C_\lambda^{(\alpha)}(p_k),
+\]
+while for the Pochhammer symbol, transposing $(i,j) \mapsto (j,i)$ gives the exact identity
+\begin{align*}
+(-\alpha \gamma)_{\lambda'}^{(1/\alpha)} &= \prod_{(j,i) \in \lambda'} \big(-\alpha \gamma - \alpha(j-1) + (i-1)\big) \\
+&= (-\alpha)^{|\lambda|} \prod_{(i,j)\in\lambda}\left(\gamma - \frac{i-1}{\alpha} + j - 1\right) = (-1)^{|\lambda|} \alpha^{|\lambda|} (\gamma)_\lambda^{(\alpha)}.
+\end{align*}
+Therefore, under the substitution $\alpha \mapsto \alpha^{-1}$, $\gamma \mapsto -\alpha \gamma$, $c \mapsto \alpha^2 c$, and $p_k \mapsto -\alpha^{-1} p_k$, every single partition term in~\eqref{eq:jack_0f1} transforms as
+\[
+\frac{(\alpha^2 c)^d}{d!} \frac{C_{\lambda'}^{(1/\alpha)}(p_k \mapsto -\alpha^{-1} p_k)}{(-\alpha\gamma)_{\lambda'}^{(1/\alpha)}}
+= \frac{\alpha^{2d} c^d}{d!} \frac{(-1)^d \alpha^{-d} C_\lambda^{(\alpha)}(p_k)}{(-1)^d \alpha^d (\gamma)_\lambda^{(\alpha)}}
+= \frac{c^d}{d!} \frac{C_\lambda^{(\alpha)}(p_k)}{(\gamma)_\lambda^{(\alpha)}}.
+\]
+Setting $\alpha = 2$, $\gamma = N/2$, $c = 1/4$ gives $\alpha^{-1} = 1/2$, $-\alpha\gamma = -N$ (which equals $2n$ under $N \mapsto -2n$), $\alpha^2 c = 1$, and $q_k = -\alpha^{-1} p_k = -\frac{1}{2} p_k$, i.e., $p_k = -2 q_k$. This establishes the exact all-order formal identity $Z_{\Og(N)}(p_k)\big|_{N \mapsto -2n,\, p_k \mapsto -2q_k} = Z_{\Sp(n)}(q_k)$, and taking logarithms proves~\eqref{eq:neg_dim_duality} to all orders $d \ge 1$.
+
+For part~(b), expanding $\log {}_0F_1^{(\alpha)}(\gamma; cX)$ through $d = 3$ using the exact Jack polynomials $C_{(1)} = p_1$, $C_{(2)} = \frac{p_1^2 + \alpha p_2}{1+\alpha}$, $C_{(1,1)} = \frac{\alpha(p_1^2 - p_2)}{1+\alpha}$, and the degree-$3$ polynomials $C_{(3)}, C_{(2,1)}, C_{(1,1,1)}$ (certified in Lean~4 as \texttt{jack\_partition\_sum\_deg2} and \texttt{jack\_partition\_sum\_deg3}) yields the universal closed forms
+\begin{align*}
+K_1^{(\alpha)}(\gamma, c) &= \frac{c p_1}{\gamma}, \qquad
+K_2^{(\alpha)}(\gamma, c) = \frac{c^2 (p_1^2 - \alpha\gamma p_2)}{2\gamma^2(\gamma+1)(\alpha\gamma - 1)}, \\
+K_3^{(\alpha)}(\gamma, c) &= \frac{2c^3 (\alpha^2\gamma^2 p_3 - 3\alpha\gamma p_1 p_2 + 2 p_1^3)}{3\gamma^3(\gamma+1)(\gamma+2)(\alpha\gamma - 2)(\alpha\gamma - 1)}.
+\end{align*}
+Notice that in all three classical groups, $\alpha\gamma$ equals the number of independent singular values $M$ ($M = N$ for $\Og(N)$ with $\alpha=2, \gamma=N/2$ and for $\U(N)$ with $\alpha=1, \gamma=N$; $M = n$ for $\Sp(n)$ with $\alpha=1/2, \gamma=2n$). Using the exact central-moment identities $p_1^2 - M p_2 = -M \sum_{i=1}^M (x_i - \bar{x})^2$ and $M^2 p_3 - 3 M p_1 p_2 + 2 p_1^3 = M^2 \sum_{i=1}^M (x_i - \bar{x})^3$ (certified in Layer~1 and Lean~4 as \texttt{central\_var\_N2}--\texttt{N4} and \texttt{central\_skew\_N3}) immediately gives~\eqref{eq:k2_var}--\eqref{eq:k3_skew} and the strict negativity of $K_2^G$ for every anisotropic $A$. The order-$2, 4, 6$ duality identities are independently checked in Lean~4 as \texttt{jack\_neg\_dim\_duality\_order2}--\texttt{order6}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:integrability}(c)]
+\emph{Recalled finite-$N$ Baik--Rains Toeplitz--Hankel factorizations~\eqref{eq:toep_hankel}.} For completeness, we re-derive the classical Toeplitz--Hankel factorizations of Baik and Rains~\cite{BaikRains2001} (see also~\cite{ForresterWitte2002}). By Weyl's integration formula and the Andr\'eief identity, $Z_{\U(N)}(2\beta I) = \det T_N$ where $T_N = [I_{j-k}(2\beta)]_{j,k=0}^{N-1}$ is a real symmetric centro-symmetric Toeplitz matrix ($J_N T_N J_N = T_N$ with reversal matrix $(J_N)_{jk} = \delta_{j+k, N-1}$). Conjugating $T_N$ by the orthogonal matrix $Q_N$ splitting $\R^N$ into the symmetric ($+1$) and antisymmetric ($-1$) eigenspaces of $J_N$ block-diagonalizes $T_N$ into two Hankel+Toeplitz blocks:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item For $N = 2n$: $Q_{2n}^T T_{2n} Q_{2n} = \diag(A_n^+, A_n^-)$ where $(A_n^\pm)_{jk} = I_{j-k}(2\beta) \pm I_{j+k+1}(2\beta)$ ($0 \le j,k \le n-1$). Comparing with Weyl's integration formulas on $\SO(2n+1)$ (where $\Tr O = 1 + 2\sum_{i=1}^n \cos\theta_i$, yielding $Z_{\SO(2n+1)}(\beta I) = e^\beta \det A_n^-$) and $\Og^-(2n+1)$ (where $\Tr O = -1 + 2\sum_{i=1}^n \cos\theta_i$, yielding $Z_{\Og^-(2n+1)}(\beta I) = e^{-\beta} \det A_n^+$), the factors $e^{\pm \beta}$ cancel identically, giving $Z_{\U(2n)}(2\beta I) = Z_{\SO(2n+1)}(\beta I)\, Z_{\Og^-(2n+1)}(\beta I)$.
+\item For $N = 2n-1$: $Q_{2n-1}^T T_{2n-1} Q_{2n-1} = \diag(B_n^+, B_{n-1}^-)$, where $(B_n^+)_{jk} = c_j c_k (I_{j-k}(2\beta) + I_{j+k}(2\beta))$ ($c_0 = 2^{-1/2}$, $c_j = 1$ for $j \ge 1$) equals $Z_{\Og^+(2n)}(\beta I)$ and $(B_{n-1}^-)_{jk} = I_{j-k}(2\beta) - I_{j+k+2}(2\beta)$ equals $Z_{\Sp(n-1)}(\beta I)$ by Weyl's integration formulas on $\Og^+(2n)$ and $\Sp(n-1)$~\cite{BaikRains2001,ForresterWitte2002}, yielding $Z_{\U(2n-1)}(2\beta I) = Z_{\Og^+(2n)}(\beta I)\, Z_{\Sp(n-1)}(\beta I)$.
+\end{itemize}
+The algebraic Toeplitz--Hankel block factorizations $\det T_{2n} = \det A_n^+ \det A_n^-$ and $\det T_{2n-1} = \det B_n^+ \det B_{n-1}^-$ are independently verified to relative error $< 1.7 \times 10^{-58}$ across $N = 1,\dots,8$ in Layer~2 (\texttt{src/hp\_certify.py}).
+
+\emph{Unconditional Schur-hook bound~\eqref{eq:schur_hook_bound}--\eqref{eq:chi_top_exp}.} By Cauchy's identity for Schur characters $s_\lambda(U)$ on $\U(N)$ and the hook-length formula, $\exp(\beta\Tr U) = \sum_{\ell(\lambda) \le N} \frac{\beta^{|\lambda|}}{H_\lambda} s_\lambda(U)$ where $H_\lambda = \prod_{b \in \lambda} h_\lambda(b)$ is the product of hook lengths of the Young diagram $\lambda$. Orthogonality of irreducible characters $\int_{\U(N)} (\det U)^{-\nu} s_\lambda(U)\overline{s_\mu(U)}\,dU = \delta_{\lambda, \mu + (\nu^N)}$ yields for every $\nu \in \Z_{\ge 0}$ the exact positive series
+\begin{equation}
+\label{eq:schur_series}
+Z_{\U(N)}^{(\nu)}(2\beta I) = \sum_{\ell(\mu) \le N} \frac{\beta^{2|\mu| + N\nu}}{H_\mu\, H_{\mu + (\nu^N)}}.
+\end{equation}
+Every term is strictly positive, and $\mu + (\nu^N)$ is obtained by prepending an $N \times \nu$ rectangle to the left of $\mu$. The hook length of every box in the original diagram $\mu$ is unchanged, while each new box $(i, c)$ ($1 \le i \le N$, $1 \le c \le \nu$) in the prepended rectangle has hook length
+\[
+h_{\mu + (\nu^N)}(i, c) = (\mu_i + \nu - c) + (N - i) + 1 \ge (\nu - c) + (N - i) + 1.
+\]
+Multiplying over $1 \le i \le N$ and $1 \le c \le \nu$ gives the exact term-by-term inequality (certified constructively for all $N$ and all partitions $\mu$ in Lean~4 as \texttt{hook\_length\_prod\_ge\_fact} for $\nu = 1$, and via Barnes products for all $\nu \ge 1$ in Layer~1)
+\[
+\frac{H_{\mu + (\nu^N)}}{H_\mu} = \prod_{i=1}^N \prod_{c=1}^\nu h_{\mu + (\nu^N)}(i, c) \ge \prod_{c=0}^{\nu-1} \frac{(N + c)!}{c!} \ge (N!)^\nu.
+\]
+Substituting this bound into every term of~\eqref{eq:schur_series} immediately produces~\eqref{eq:schur_hook_bound}. Finally, since $Z_{\U(N)}^{(-\nu)} = Z_{\U(N)}^{(\nu)} > 0$, we have $\sum_{\nu \in \Z} Z_{\U(N)}^{(\nu)} \ge Z_{\U(N)}^{(0)}$ and hence
+\[
+\chi_{\mathrm{top},N}(\lambda) \le 2\sum_{\nu=1}^\infty \nu^2 \frac{Z_{\U(N)}^{(\nu)}}{Z_{\U(N)}^{(0)}} \le 2\sum_{\nu=1}^\infty \nu^2 r_N^\nu = \frac{2 r_N(1 + r_N)}{(1 - r_N)^3}.
+\]
+By Stirling's lower bound $N! \ge (N/e)^N$, $r_N = \frac{(\lambda N/2)^N}{N!} \le (\frac{e\lambda}{2})^N < 1$ whenever $0 < \lambda < 2/e$, completing the proof.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\small
+\caption{High-precision (60-digit) values of the $\U(N)$ winding-sector variance $\chi_{\mathrm{top},N}(\lambda)$ across the Gross--Witten--Wadia transition $\lambda_c = 1$ (\texttt{src/hp\_certify.py}). For $\lambda < 1$, $\chi_{\mathrm{top},N}(\lambda)$ decays exponentially in $N$ (proved for $\lambda < 2/e$ in Theorem~\ref{thm:integrability}(c)). For $\lambda > 1$, the last two columns display for numerical comparison the discrete-winding Jacobi-theta limit $\chi_{\mathrm{top}}^\infty(\lambda) = (\sum_{\nu\in\Z} \nu^2 q^{\nu^2})/(\sum_{\nu\in\Z} q^{\nu^2})$ with $q = \sqrt{(\lambda-1)/\lambda}$ (expected from weak-coupling Toeplitz asymptotics $Z_{\U(N)}^{(\nu)}/Z_{\U(N)}^{(0)} \to q^{\nu^2}$ and behaving as $2\sqrt{\lambda-1}$ as $\lambda \downarrow 1^+$, not re-proved here) alongside its continuum Gaussian Poisson approximation $(\ln\frac{\lambda}{\lambda-1})^{-1}$.}
+\label{tab:chi_top}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$\lambda = 2\beta/N$ & $N = 4$ & $N = 8$ & $N = 12$ & Jacobi-theta ref.\ $\chi_{\mathrm{top}}^{\mathrm{ref}}(\lambda)$ & $(\ln\frac{\lambda}{\lambda-1})^{-1}$ \\
+\midrule
+$0.5$ & $0.06550390$ & $0.00800867$ & $0.00108933$ & $0$ & n/a \\
+$0.8$ & $0.27916524$ & $0.14613456$ & $0.08658540$ & $0$ & n/a \\
+$1.0$ & $0.47496617$ & $0.36431045$ & $0.31761876$ & $0$ & n/a \\
+$1.2$ & $0.68136794$ & $0.60120487$ & $0.57833766$ & $0.55770666$ & $0.55811063$ \\
+$1.5$ & $0.99152170$ & $0.93410145$ & $0.92123742$ & $0.91023820$ & $0.91023923$ \\
+$2.0$ & $1.50236833$ & $1.45885030$ & $1.45000160$ & $1.44269504$ & $1.44269504$ \\
+$3.0$ & $2.51272238$ & $2.47832154$ & $2.47168297$ & $2.46630346$ & $2.46630346$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Four-Layer Verification Scope, Limitations, and Open Problems}
+\label{sec:verification}
+
+All algebraic certificates, high-precision interval enclosures, numerical matrix tests, and Lean~4 formalizations are archived under the MIT license in the repository \texttt{bgw-bakry-\allowbreak emery-\allowbreak dashen-\allowbreak rigidity} and summarized in Table~\ref{tab:verification}. To avoid any overstatement of formal coverage, we emphasize that the analytic theorems (Horn--Dashen minimax reduction, non-Abelian Morse theory, Witten-Laplacian and Morse--Bott spectral gaps, and analytic Jack/Toeplitz identities) are proved by hand in Sections~\ref{sec:prelim}--\ref{sec:proof_thm5}; Lean~4.36.0 formally certifies exclusively the finite-dimensional polynomial, rational, and integer-SOS algebraic identities (quantified over \texttt{Int}, and hence valid over $\R$ and $\Q$ as formal polynomial identities). Table~\ref{tab:lean_map} maps all $33$ audited Lean~4 theorems to their exact role and distinguishes core proof certificates from structural checks and arithmetic sanity checks.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Summary of the four-layer machine-verification architecture. CI runs on pinned Python~3.12 dependencies (\texttt{pytest==8.3.4}, \texttt{mpmath==1.3.0}, \texttt{numpy==2.2.3}, \texttt{scipy==1.15.2}) and Lean~4.36.0.}
+\label{tab:verification}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{7.4cm}@{}}
+\toprule
+Layer & Artifact / Command & Verified Scope and Outcome \\
+\midrule
+1 (Exact $\Z/\Q$) & \texttt{src/verify\_zero\_float.py} & Strict AST=(0,0,0) (0 floats, 0 \texttt{/}, 0 \texttt{float()}); certifies all 11 Ricci constants from explicit Lie bases, $\SU(3)$ 1-term trace SOS ($\min=1$) and 6-term secular SOS ($\min=2$, 70 monomials), $N=4..7$ CP-breaking rational witnesses, Heron barrier, cubic superadditivity, rational Goldstone entry-bound formula, algebraic Jack cumulant duality ($d=1,2,3$), and 32 Barnes hook identities. Payload SHA-256: \texttt{3f885575...}. \\
+2 (Interval) & \texttt{src/hp\_certify.py} & 55-digit outward-rounded \texttt{mpmath.iv} enclosures of $r_c^{\mathrm{sym}}(N)$ ($N=4..11, 21, 51, 101$); 24 Toeplitz--Hankel checks (max rel.\ err.\ $1.68\times 10^{-58}$); 72 Schur-hook bound checks; 60-digit Table~\ref{tab:chi_top}. Payload SHA-256: \texttt{1ed9398d...}. \\
+3 (Adversarial) & \texttt{pytest -W error} & 9/9 adversarial matrix, spectral, and negative-control tests passing with zero warnings, including 2,000 random $\SU(3)$ checks, strict $N=4,5,6$ CP-breaking and $\Og^-(N)$ optimality checks, asymmetric nonnegative-cosine negative control, twisted CP map and degenerate-saddle checks, and a 1D reduced-slice dynamical scaling illustration (plus exact $\SO(2)$). \\
+4 (Lean~4.36.0) & \texttt{lean/BgwRigidity.lean} & 33/33 pure-\texttt{Init} polynomial/integer-SOS theorems compiled with \texttt{-DwarningAsError=true}, audited via \texttt{AuditAxioms.lean}: 0 \texttt{sorry}, 0 \texttt{Classical.choice}, 0 \texttt{native\_decide} (axioms strictly within $\{\texttt{propext}, \texttt{Quot.sound}\}$; 9 axiom-free), using constructive ring normalizer \texttt{ZRing} (exact 1:1 list in Table~\ref{tab:lean_map}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Exact 1:1 classification of all $33$ pure-\texttt{Init} Lean~4.36.0 theorems audited in \texttt{lean/AuditAxioms.lean} (quantified over \texttt{Int}, extending to $\R$ as formal polynomial identities). Note that Theorem~\ref{thm:dynamical_gap}(e) has no Lean formalization beyond the arithmetic sanity check \texttt{goldstone\_rayleigh\_identity}.}
+\label{tab:lean_map}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}c>{\raggedright\arraybackslash}p{10.6cm}@{}}
+\toprule
+Category & Count & Exact Audited Lean~4 Theorem Names and Certified Sub-Claims \\
+\midrule
+Core algebraic proof certificates & 19 & \texttt{su3\_\allowbreak secular\_\allowbreak parametrization}, \texttt{su3\_\allowbreak trace\_\allowbreak sos\_\allowbreak identity}, \texttt{su3\_\allowbreak trace\_\allowbreak nonneg}, \texttt{su3\_\allowbreak secular\_\allowbreak sos\_\allowbreak identity}, \texttt{su3\_\allowbreak secular\_\allowbreak nonneg}, \texttt{su3\_\allowbreak boundary\_\allowbreak psi1\_\allowbreak pi\_\allowbreak nonneg}, \texttt{su3\_\allowbreak boundary\_\allowbreak psi2\_\allowbreak pi\_\allowbreak nonneg} (Theorem~\ref{thm:cp_dichotomy}(a), polynomial half-angle form); \texttt{cos\_\allowbreak pi\_4\_lb}, \texttt{cos\_\allowbreak pi\_5\_lb}, \texttt{cos\_\allowbreak pi\_6\_lb}, \texttt{cp\_\allowbreak breaking\_\allowbreak witness\_\allowbreak N4\_r7}, \texttt{cp\_\allowbreak breaking\_\allowbreak witness\_\allowbreak N5\_r4}, \texttt{cp\_\allowbreak breaking\_\allowbreak witness\_\allowbreak N6\_r3}, \texttt{cp\_\allowbreak breaking\_\allowbreak witness\_\allowbreak N7\_r3}, \texttt{monotonicity\_\allowbreak margin\_\allowbreak N\_\allowbreak ge\_4}, \texttt{eigenvector\_\allowbreak excess\_\allowbreak identity} (Theorem~\ref{thm:cp_dichotomy}(b)); \texttt{dashen\_\allowbreak heron\_\allowbreak barrier\_\allowbreak identity}, \texttt{all\_\allowbreak N\_\allowbreak cubic\_\allowbreak superadditivity} (Theorem~\ref{thm:morse_dashen}(b)); \texttt{hook\_\allowbreak length\_\allowbreak prod\_\allowbreak ge\_\allowbreak fact} (Theorem~\ref{thm:integrability}(c), $\nu=1$). \\
+Helper lemmas \& polynomial checks & 11 & \texttt{cubic\_\allowbreak superadditivity\_\allowbreak binary}, \texttt{cubic\_\allowbreak superadditivity\_\allowbreak binary\_\allowbreak pos} (inductive helpers for \texttt{all\_\allowbreak N\_\allowbreak cubic\_\allowbreak superadditivity}); \texttt{central\_\allowbreak var\_\allowbreak N2}, \texttt{central\_\allowbreak var\_\allowbreak N3}, \texttt{central\_\allowbreak var\_\allowbreak N4}, \texttt{central\_\allowbreak skew\_\allowbreak N3}, \texttt{jack\_\allowbreak partition\_\allowbreak sum\_\allowbreak deg2}, \texttt{jack\_\allowbreak partition\_\allowbreak sum\_\allowbreak deg3}, \texttt{jack\_\allowbreak neg\_\allowbreak dim\_\allowbreak duality\_\allowbreak order2}, \texttt{jack\_\allowbreak neg\_\allowbreak dim\_\allowbreak duality\_\allowbreak order4}, \texttt{jack\_\allowbreak neg\_\allowbreak dim\_\allowbreak duality\_\allowbreak order6} (Theorem~\ref{thm:integrability}(a)--(b)). \\
+Arithmetic smoke tests & 3 & \texttt{ricci\_\allowbreak su2\_\allowbreak eq\_sp1}, \texttt{ricci\_\allowbreak su4\_\allowbreak eq\_\allowbreak twice\_so6} (low-rank Ricci ratios); \texttt{goldstone\_\allowbreak rayleigh\_\allowbreak identity} (algebraic identity for the elementary finite-$\beta$ matrix-entry bound limit). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We highlight four concrete open problems naturally emerging from our results:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Global optimality of the symmetric branch and transition order for $N \ge 4$:} Prove (or refute) that for the single-spike family $A_r = e^{i\theta_{\mathrm{frust}}/N}\diag(r,1,\dots,1)$ in the frustrated sector, the global maximum in~\eqref{eq:horn_dashen} equals $\max(v_{\mathrm{flip}}(r), v_{\mathrm{sym}}(r))$ for every $N \ge 4$ and every $r \ge 1$, which would upgrade $r_c(N) \le r_c^{\mathrm{sym}}(N)$ to exact equality $r_c(N) = r_c^{\mathrm{sym}}(N)$ and prove that the CP-breaking curvature transition is first-order.
+\item \emph{Matching lower bound at the critical Dashen point:} Theorem~\ref{thm:dynamical_gap}(c) proves the anomalous upper bound $\lambda_1(\SU(N), \beta A; \pi) \le C_{\mathrm{crit}}(A)\beta^{1/2}$ at $\Delta_H(A) = 0$. Establishing the matching non-asymptotic lower bound $\lambda_1 \ge c_{\mathrm{crit}}(A)\beta^{1/2}$ (and the exact asymptotic constant in terms of the ground-state gap of the 1D quartic oscillator $-d^2/ds^2 + (c_4' s^3)^2 - 3 c_4' s^2$) remains open.
+\item \emph{Extending non-asymptotic $\chi_{\mathrm{top}}$ decay from $2/e$ to $\lambda_c = 1$:} Our elementary Schur hook-length bound~\eqref{eq:chi_top_exp} proves unconditional exponential decay for all $\lambda \in (0, 2/e)$. Capturing the sharp rate $\operatorname{arccosh}(1/\lambda) - \sqrt{1-\lambda^2}$ up to $\lambda_c = 1$ without Riemann--Hilbert asymptotics, and generalizing Table~\ref{tab:chi_top} to arbitrary anisotropic BGW spectral distributions $\mu_A$, remain open.
+\item \emph{Multi-link coupling in 4D lattice Yang--Mills:} Incorporating the sharpened single-link Bakry--\'Emery curvature floor of Theorems~\ref{thm:be_duality}--\ref{thm:cp_dichotomy} (notably the exact $\SU(3)$ floor~\eqref{eq:su3_exact_floor}) into Dobrushin--Shlosman or conditional tensorization schemes for multi-link heat-bath and Langevin dynamics on $\Z^4$ is a direct next step; we emphasize that the present single-link theorems do not by themselves yield a continuum four-dimensional Yang--Mills mass gap.
+\end{enumerate}
+
+\subsection*{Acknowledgments and AI-Assistance Disclosure}
+The author thanks the Lean~4 and Python scientific computing communities. Mathematical exploration, symbolic computation, Lean~4 formalization, and manuscript preparation were assisted by AI research tools; all proofs, zero-float algebraic certificates, 55-digit interval enclosures, adversarial tests, and Lean~4 kernel checks have been independently machine-verified.
+
+\begin{thebibliography}{99}
+
+\bibitem{Alexandrov2018}
+A.~Alexandrov,
+\emph{Cut-and-join description of generalized Br\'ezin--Gross--Witten model},
+Adv.\ Theor.\ Math.\ Phys.\ \textbf{22} (2018), 1347--1399.
+
+\bibitem{BaikRains2001}
+J.~Baik and E.~M.~Rains,
+\emph{Algebraic aspects of increasing subsequences},
+Duke Math.\ J.\ \textbf{109} (2001), 1--65.
+
+\bibitem{BakryEmery1985}
+D.~Bakry and M.~\'Emery,
+\emph{Diffusions hypercontractives},
+in S\'eminaire de Probabilit\'es XIX, Lecture Notes in Math.\ \textbf{1123}, Springer (1985), 177--206.
+
+\bibitem{BarsGreen1979}
+I.~Bars and F.~Green,
+\emph{Complete integration of $\U(N)$ lattice gauge theory in a large-$N$ limit},
+Phys.\ Rev.\ D \textbf{20} (1979), 3311--3330.
+
+\bibitem{Bhatia1997}
+R.~Bhatia,
+\emph{Matrix Analysis},
+Graduate Texts in Mathematics \textbf{169}, Springer, New York (1997).
+
+\bibitem{BovierEckhoffGayrardKlein2004}
+A.~Bovier, M.~Eckhoff, V.~Gayrard, and M.~Klein,
+\emph{Metastability in reversible diffusion processes I: Sharp asymptotics for capacities and exit times},
+J.\ Eur.\ Math.\ Soc.\ \textbf{6} (2004), 399--424.
+
+\bibitem{BrascampLieb1976}
+H.~J.~Brascamp and E.~H.~Lieb,
+\emph{On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation},
+J.\ Funct.\ Anal.\ \textbf{22} (1976), 366--389.
+
+\bibitem{BrezinGross1980}
+\'E.~Br\'ezin and D.~J.~Gross,
+\emph{The external field problem in the large $N$ limit of QCD},
+Phys.\ Lett.\ B \textbf{97} (1980), 120--124.
+
+\bibitem{BrowerRossiTan1981}
+R.~C.~Brower, P.~Rossi, and C.-I.~Tan,
+\emph{The external field problem for QCD},
+Nucl.\ Phys.\ B \textbf{190} (1981), 699--718.
+
+\bibitem{CabibboMarinari1982}
+N.~Cabibbo and E.~Marinari,
+\emph{A new method for updating $\SU(N)$ matrices in computer simulations of gauge theories},
+Phys.\ Lett.\ B \textbf{119} (1982), 387--390.
+
+\bibitem{Chatterjee2019}
+S.~Chatterjee,
+\emph{Yang--Mills for probabilists},
+in Probability and Analysis in Interacting Physical Systems, Springer Proc.\ Math.\ Stat.\ \textbf{283}, Springer (2019), 1--16.
+
+\bibitem{Creutz1980}
+M.~Creutz,
+\emph{Monte Carlo study of quantized $\SU(2)$ gauge theory},
+Phys.\ Rev.\ D \textbf{21} (1980), 2308--2315.
+
+\bibitem{Creutz1995}
+M.~Creutz,
+\emph{Quark masses and chiral symmetry},
+Phys.\ Rev.\ D \textbf{52} (1995), 2951--2959.
+
+\bibitem{CvitanovicKennedy1982}
+P.~Cvitanovi\'c and A.~D.~Kennedy,
+\emph{Spinors in negative dimensions},
+Phys.\ Scr.\ \textbf{26} (1982), 5--14.
+
+\bibitem{CyconFroeseKirschSimon1987}
+H.~L.~Cycon, R.~G.~Froese, W.~Kirsch, and B.~Simon,
+\emph{Schr\"odinger Operators with Application to Quantum Mechanics and Global Geometry},
+Texts and Monographs in Physics, Springer, Berlin (1987).
+
+\bibitem{Dashen1971}
+R.~Dashen,
+\emph{Some features of chiral symmetry breaking},
+Phys.\ Rev.\ D \textbf{3} (1971), 1879--1889.
+
+\bibitem{Forrester2010}
+P.~J.~Forrester,
+\emph{Log-Gases and Random Matrices},
+London Mathematical Society Monographs \textbf{34}, Princeton University Press, Princeton (2010).
+
+\bibitem{ForresterWitte2002}
+P.~J.~Forrester and N.~S.~Witte,
+\emph{Application of the $\tau$-function theory of Painlev\'e equations to random matrices: $\mathrm{P}_{\mathrm{V}}$, $\mathrm{P}_{\mathrm{III}}$, the LUE, JUE, and CUE},
+Commun.\ Pure Appl.\ Math.\ \textbf{55} (2002), 679--727.
+
+\bibitem{GrossNewman1991}
+D.~J.~Gross and M.~J.~Newman,
+\emph{Unitary and Hermitian matrices in an external field},
+Phys.\ Lett.\ B \textbf{266} (1991), 291--297.
+
+\bibitem{GrossWitten1980}
+D.~J.~Gross and E.~Witten,
+\emph{Possible third-order phase transition in the large-$N$ lattice gauge theory},
+Phys.\ Rev.\ D \textbf{21} (1980), 446--453.
+
+\bibitem{HelfferKleinNier2004}
+B.~Helffer, M.~Klein, and F.~Nier,
+\emph{Quantitative analysis of metastability in reversible diffusion processes via a Witten complex approach},
+Mat.\ Contemp.\ \textbf{26} (2004), 41--85.
+
+\bibitem{HelfferSjostrand1984}
+B.~Helffer and J.~Sj\"ostrand,
+\emph{Multiple wells in the semi-classical limit I},
+Comm.\ Partial Differential Equations \textbf{9} (1984), 337--408.
+
+\bibitem{Helgason1978}
+S.~Helgason,
+\emph{Differential Geometry, Lie Groups, and Symmetric Spaces},
+Academic Press, New York (1978).
+
+\bibitem{Herz1955}
+C.~S.~Herz,
+\emph{Bessel functions of matrix argument},
+Ann.\ of Math.\ \textbf{61} (1955), 474--523.
+
+\bibitem{HolleyStroock1987}
+R.~Holley and D.~Stroock,
+\emph{Logarithmic Sobolev inequalities and stochastic Ising models},
+J.\ Stat.\ Phys.\ \textbf{46} (1987), 1159--1194.
+
+\bibitem{Horn1950}
+A.~Horn,
+\emph{On the singular values of a product of completely continuous operators},
+Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{36} (1950), 374--375.
+
+\bibitem{James1964}
+A.~T.~James,
+\emph{Distributions of matrix variates and latent roots derived from normal samples},
+Ann.\ Math.\ Statist.\ \textbf{35} (1964), 475--501.
+
+\bibitem{King1971}
+R.~C.~King,
+\emph{The dimensions of irreducible tensor representations of the orthogonal and symplectic groups},
+Canad.\ J.\ Math.\ \textbf{23} (1971), 176--188.
+
+\bibitem{KyFan1951}
+K.~Fan,
+\emph{Maximum properties and inequalities for the eigenvalues of completely continuous operators},
+Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{37} (1951), 760--766.
+
+\bibitem{LeutwylerSmilga1992}
+H.~Leutwyler and A.~Smilga,
+\emph{Spectrum of Dirac operator and role of winding number in QCD},
+Phys.\ Rev.\ D \textbf{46} (1992), 5607--5632.
+
+\bibitem{Macdonald1995}
+I.~G.~Macdonald,
+\emph{Symmetric Functions and Hall Polynomials},
+2nd ed., Oxford University Press, Oxford (1995).
+
+\bibitem{MenzSchlichting2014}
+G.~Menz and A.~Schlichting,
+\emph{Poincar\'e and logarithmic Sobolev inequalities by decomposition of the energy landscape},
+Ann.\ Probab.\ \textbf{42} (2014), 1809--1884.
+
+\bibitem{Milnor1976}
+J.~Milnor,
+\emph{Curvatures of left invariant metrics on Lie groups},
+Adv.\ Math.\ \textbf{21} (1976), 293--329.
+
+\bibitem{MironovMorozovSemenoff1996}
+A.~Mironov, A.~Morozov, and G.~W.~Semenoff,
+\emph{Unitary matrix integrals in the framework of generalized Kontsevich model. I. Br\'ezin--Gross--Witten model},
+Int.\ J.\ Mod.\ Phys.\ A \textbf{11} (1996), 5031--5080.
+
+\bibitem{Mkrtchyan1981}
+R.~L.~Mkrtchyan,
+\emph{The equivalence of $\Sp(2N)$ and $\SO(-2N)$ gauge theories},
+Phys.\ Lett.\ B \textbf{105} (1981), 174--176.
+
+\bibitem{Muirhead1982}
+R.~J.~Muirhead,
+\emph{Aspects of Multivariate Statistical Theory},
+John Wiley \& Sons, New York (1982).
+
+\bibitem{ShenZhuZhu2023}
+H.~Shen, R.~Zhu, and X.~Zhu,
+\emph{A stochastic analysis approach to lattice Yang--Mills at strong coupling},
+Commun.\ Math.\ Phys.\ \textbf{400} (2023), 805--851.
+
+\bibitem{Simon1983}
+B.~Simon,
+\emph{Semiclassical analysis of low lying eigenvalues, I. Non-degenerate minima: asymptotic expansions},
+Ann.\ Inst.\ H.\ Poincar\'e Sect.\ A \textbf{38} (1983), 295--308.
+
+\bibitem{Smilga1999}
+A.~V.~Smilga,
+\emph{QCD at $\theta \sim \pi$},
+Phys.\ Rev.\ D \textbf{59} (1999), 114021.
+
+\bibitem{Verbaarschot1994}
+J.~J.~M.~Verbaarschot,
+\emph{Spectrum of the QCD Dirac operator and chiral random matrix theory},
+Phys.\ Rev.\ Lett.\ \textbf{72} (1994), 2531--2533.
+
+\bibitem{vonNeumann1937}
+J.~von~Neumann,
+\emph{Some matrix-inequalities and metrization of matric-space},
+Tomsk Univ.\ Rev.\ \textbf{1} (1937), 286--300.
+
+\bibitem{Witten1980}
+E.~Witten,
+\emph{Large $N$ chiral dynamics},
+Ann.\ Phys.\ \textbf{128} (1980), 363--375.
+
+\bibitem{Witten1982}
+E.~Witten,
+\emph{Supersymmetry and Morse theory},
+J.\ Differential Geom.\ \textbf{17} (1982), 661--692.
+
+\end{thebibliography}
+
+\end{document}

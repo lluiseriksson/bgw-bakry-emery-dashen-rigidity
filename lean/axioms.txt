@@ -1,0 +1,33 @@
+'BgwRigidity.ricci_su2_eq_sp1' does not depend on any axioms
+'BgwRigidity.ricci_su4_eq_twice_so6' does not depend on any axioms
+'BgwRigidity.su3_secular_parametrization' depends on axioms: [propext]
+'BgwRigidity.su3_trace_sos_identity' depends on axioms: [propext]
+'BgwRigidity.su3_trace_nonneg' depends on axioms: [propext]
+'BgwRigidity.su3_secular_sos_identity' depends on axioms: [propext]
+'BgwRigidity.su3_secular_nonneg' depends on axioms: [propext]
+'BgwRigidity.su3_boundary_psi1_pi_nonneg' depends on axioms: [propext]
+'BgwRigidity.su3_boundary_psi2_pi_nonneg' depends on axioms: [propext]
+'BgwRigidity.cos_pi_4_lb' does not depend on any axioms
+'BgwRigidity.cos_pi_5_lb' does not depend on any axioms
+'BgwRigidity.cos_pi_6_lb' does not depend on any axioms
+'BgwRigidity.cp_breaking_witness_N4_r7' does not depend on any axioms
+'BgwRigidity.cp_breaking_witness_N5_r4' does not depend on any axioms
+'BgwRigidity.cp_breaking_witness_N6_r3' does not depend on any axioms
+'BgwRigidity.cp_breaking_witness_N7_r3' does not depend on any axioms
+'BgwRigidity.monotonicity_margin_N_ge_4' depends on axioms: [propext, Quot.sound]
+'BgwRigidity.eigenvector_excess_identity' depends on axioms: [propext]
+'BgwRigidity.dashen_heron_barrier_identity' depends on axioms: [propext]
+'BgwRigidity.cubic_superadditivity_binary' depends on axioms: [propext]
+'BgwRigidity.cubic_superadditivity_binary_pos' depends on axioms: [propext]
+'BgwRigidity.all_N_cubic_superadditivity' depends on axioms: [propext]
+'BgwRigidity.goldstone_rayleigh_identity' depends on axioms: [propext]
+'BgwRigidity.central_var_N2' depends on axioms: [propext]
+'BgwRigidity.central_var_N3' depends on axioms: [propext]
+'BgwRigidity.central_var_N4' depends on axioms: [propext]
+'BgwRigidity.central_skew_N3' depends on axioms: [propext]
+'BgwRigidity.jack_partition_sum_deg2' depends on axioms: [propext]
+'BgwRigidity.jack_partition_sum_deg3' depends on axioms: [propext]
+'BgwRigidity.jack_neg_dim_duality_order2' depends on axioms: [propext]
+'BgwRigidity.jack_neg_dim_duality_order4' depends on axioms: [propext]
+'BgwRigidity.jack_neg_dim_duality_order6' depends on axioms: [propext]
+'BgwRigidity.hook_length_prod_ge_fact' depends on axioms: [propext, Quot.sound]
